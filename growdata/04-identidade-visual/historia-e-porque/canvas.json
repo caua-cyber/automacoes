@@ -1,0 +1,17 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-08T15:30:00Z" },
+  "title": "Grodata: a história e o porquê",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "A-historia.dc.html": { "x": 0, "y": 0, "w": 1200, "h": 3300, "title": "A história" },
+    "P01Manifesto.dc.html": { "x": 1280, "y": 0, "w": 1080, "h": 1350, "title": "Manifesto" },
+    "P02Bussola.dc.html": { "x": 1280, "y": 1470, "w": 1200, "h": 1700, "title": "Minha bússola" }
+  },
+  "order": ["A-historia.dc.html", "P01Manifesto.dc.html", "P02Bussola.dc.html"],
+  "notes": {
+    "titulo": { "x": 0, "y": -300, "text": "Grodata: a história e o porquê", "kind": "title1", "maxW": 2480 }
+  },
+  "designSystems": []
+}

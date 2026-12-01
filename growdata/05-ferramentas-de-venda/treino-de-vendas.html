@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Treino de Vendas GrowData</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #f4f6f9; --fg: #0e1a2b; --muted: #5a6678; --card: #ffffff; --line: #dde3ec;
+  --accent: #1747c9; --accent-soft: #e6edfc; --ok: #13803c; --warn: #a15c07; --bad: #b42318; --me: #1747c9; --them: #eef1f6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1221; --fg: #e7edf7; --muted: #97a3b8; --card: #121b2e; --line: #23314b;
+    --accent: #8ab0ff; --accent-soft: #17264a; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; --me: #2b53b8; --them: #1a2539;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 32px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+h2 { font-size: 13px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.layout { display: grid; gap: 14px; grid-template-columns: 1fr 340px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tab { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+select, textarea { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+textarea { width: 100%; resize: vertical; min-height: 60px; }
+#chat { height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+@media (max-width: 860px) { #chat { height: 360px; } }
+.msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; }
+.msg.me { align-self: flex-end; background: var(--me); color: #fff; border-bottom-right-radius: 4px; }
+.msg.them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 4px; }
+.msg .who { font-size: 11px; opacity: .75; margin-bottom: 2px; }
+.empty { color: var(--muted); text-align: center; margin: auto; max-width: 42ch; }
+.notice { font-size: 13px; color: var(--muted); }
+.coach { margin-top: 10px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.coach ul { margin: 4px 0 0 18px; padding: 0; }
+.score { font-weight: 800; font-size: 18px; font-family: ui-monospace, Consolas, monospace; }
+.stages { display: grid; gap: 6px; }
+.stage { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 13px; cursor: pointer; background: transparent; color: var(--fg); text-align: left; }
+.stage[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.checks { font-size: 13px; margin: 0; padding-left: 18px; }
+.checks li { margin-bottom: 4px; }
+.analysis { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.an { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.an.active { border-color: var(--accent); }
+.an .t { font-weight: 700; }
+.an .q { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+td.num { text-align: right; font-family: ui-monospace, Consolas, monospace; }
+.ref { margin-top: 10px; font-size: 13px; background: var(--bg); border-radius: 8px; padding: 10px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <h1>Treino de Vendas GrowData</h1>
+  <p class="sub">Pratique a primeira conversa com a Luciana (lead fictícia, dona da Casa Ordenada) e a análise do Raio-X. A Luciana responde como uma vendedora real, e o coach avalia cada mensagem sua.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabConv" aria-selected="true" data-tab="conv">Conversa</button>
+    <button class="tab" role="tab" id="tabRaiox" aria-selected="false" data-tab="raiox">Raio-X</button>
+  </div>
+
+  <div class="layout">
+    <section class="card" id="panelConv">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div class="row">
+          <label for="stageSel" class="notice">Etapa:</label>
+          <select id="stageSel">
+            <option value="abordagem">Abordagem (primeira mensagem)</option>
+            <option value="qualificacao">Qualificação</option>
+            <option value="objecao">Objeção de preço</option>
+            <option value="entrega">Entrega do Raio-X</option>
+            <option value="chamada">Chamada de 20 min</option>
+            <option value="piloto">Proposta de piloto</option>
+            <option value="contrato">Plano Ciclo</option>
+          </select>
+        </div>
+        <button class="btn ghost" id="reset">Reiniciar</button>
+      </div>
+
+      <div id="chat" aria-live="polite"></div>
+
+      <form id="form" style="margin-top:10px" class="row">
+        <textarea id="input" rows="2" placeholder="Escreva sua mensagem como GrowData (Enter envia, Shift+Enter quebra linha)"></textarea>
+        <div class="row" style="width:100%;justify-content:flex-end">
+          <button class="btn ghost" type="button" id="coachBtn" disabled>Avaliar minha última mensagem</button>
+          <button class="btn" type="submit" id="send" disabled>Enviar</button>
+        </div>
+      </form>
+      <div id="coachOut"></div>
+      <p class="notice" id="status"></p>
+    </section>
+
+    <aside class="card" id="side">
+      <h2>Checklist da etapa</h2>
+      <ul class="checks" id="checks"></ul>
+      <h2 style="margin-top:16px">Sobre a lead</h2>
+      <p class="notice" style="margin:0">Luciana, 120 pedidos por mês no Mercado Livre, ticket de R$ 79. Organizador de talheres com margem de R$ 18,40 por pedido. O marido cuida do estoque. Desconfiada de promessas genéricas.</p>
+    </aside>
+  </div>
+
+  <section class="card" id="panelRaiox" hidden style="margin-top:14px">
+    <h2>Análises do Raio-X</h2>
+    <p class="notice" style="margin-top:0">Escolha uma análise, leia os dados, escreva sua conclusão e confira a referência. O coach avalia a sua conclusão.</p>
+    <div class="analysis" id="analyses"></div>
+    <div id="raioxArea" style="margin-top:14px"></div>
+  </section>
+</div>
+
+<script>
+const LEAD_BRIEF = `Você é Luciana, dona da loja fictícia "Casa Ordenada" no Mercado Livre.
+Dados: 120 pedidos por mês, ticket médio de R$ 79, anúncio principal de organizador de talheres com 62 pedidos por mês, margem de R$ 18,40 por pedido, comissão e frete somam R$ 42,10. Seu marido cuida do estoque. Você é ocupada, desconfiada de promessas genéricas e curiosa quando o assunto é dinheiro.
+Regras de personagem:
+- Responda SEMPRE em português, em 1 a 3 frases curtas, como uma pessoa real no WhatsApp ou no Instagram.
+- Nunca saia do personagem nem explique o que está fazendo.
+- Reaja ao que o vendedor disse: se ele for genérico, seja seca; se citar um dado específico da sua loja, demonstre interesse.
+- Não aceite fechar nada sem ver número. Só aceite um piloto se a proposta for clara sobre prazo, custo e regra de decisão.
+- Se a etapa for "objecao", levante o preço ou o custo. Se for "chamada", faça 1 pergunta de validação. Se for "contrato", pergunte o que muda no seu bolso.`;
+
+const STAGE_CHECKS = {
+  abordagem: ['Citou um achado específico da loja?', 'Fez uma única pergunta no fim?', 'Não mandou link de venda?', 'Tem no máximo 6 linhas?'],
+  qualificacao: ['Perguntou uma coisa por vez?', 'Descobriu o marketplace e a categoria?', 'Descobriu quem decide preço e anúncio?', 'Descobriu se ela testaria uma mudança?'],
+  objecao: ['Não concordou só para fechar?', 'Trouxe um número da margem dela?', 'Explicou que o Raio-X é gratuito nos primeiros 10?', 'Não prometeu resultado?'],
+  entrega: ['Entregou em uma mensagem com um número?', 'Propôs um horário para a chamada?', 'Não mandou lista de 10 pontos?'],
+  chamada: ['Abriu com o achado principal?', 'Fez a pergunta de validação?', 'Apresentou a hipótese com faixa de resultado?', 'Propôs o piloto com prazo e regra de decisão?'],
+  piloto: ['Explicou 30 dias, um produto e um experimento?', 'Mostrou a linha de base?', 'Explicou a regra de reversão?', 'Pediu a autorização da API oficial?'],
+  contrato: ['Mostrou o cálculo do variável?', 'Foi honesto sobre o ganho pequeno nos primeiros ciclos?', 'Não vendeu ganho garantido?', 'Deu prazo para ela decidir?'],
+};
+
+const ANALYSES = [
+  { id: 'preco', nome: 'Posição de preço', pergunta: 'O anúncio está caro, barato ou na faixa?',
+    dados: [['Mediana da categoria', 'R$ 84'], ['Primeiro quartil', 'R$ 72'], ['Terceiro quartil', 'R$ 96'], ['Preço do anúncio', 'R$ 79']],
+    referencia: 'O anúncio está abaixo da mediana e dentro da faixa. O preço não parece a causa principal da baixa conversão. Baixar preço zeraria a margem.' },
+  { id: 'duvidas', nome: 'Dúvidas recorrentes', pergunta: 'O que os compradores mais perguntam?',
+    dados: [['Dúvida de uso ou dimensão', '31%'], ['Qualidade do material', '22%'], ['Entrega', '17%'], ['Preço', '9%'], ['Outros', '21%']],
+    referencia: 'Dimensão é o tema com mais peso (31%). O anúncio responde isso só na descrição, não no título nem na primeira foto.' },
+  { id: 'lacunas', nome: 'Lacunas do anúncio', pergunta: 'O que os concorrentes que vendem mais destacam?',
+    dados: [['Concorrentes com medidas no título', '2 de 3'], ['Anúncio da cliente com medidas no título', 'não']],
+    referencia: 'Dois dos três concorrentes com mais venda colocam medidas no título. A leitura tem confiança média, pois são só 3 casos.' },
+  { id: 'reclamacoes', nome: 'Reclamações', pergunta: 'Há reclamação que nenhum concorrente resolve?',
+    dados: [['Avaliações negativas sobre encaixe', '9%'], ['Concorrentes que citam a medida exata no anúncio', '0']],
+    referencia: 'O encaixe no vão da gaveta aparece em 9% das avaliações negativas e nenhum concorrente cita a medida exata. É uma oportunidade de texto no anúncio.' },
+  { id: 'margem', nome: 'Margem por pedido', pergunta: 'Quanto sobra por pedido e quanto espaço existe?',
+    dados: [['Ticket médio', 'R$ 79,00'], ['Comissão e frete', 'R$ 42,10'], ['Margem por pedido', 'R$ 18,40']],
+    referencia: 'A margem é apertada. Baixar preço zera o ganho, então a alavanca é conversão.' },
+  { id: 'acoes', nome: 'Três ações (ICE)', pergunta: 'O que testar primeiro?',
+    dados: [['1. Medidas no título e na primeira foto', 'ICE 8,0'], ['2. Responder dúvida de encaixe na descrição', 'ICE 7,3'], ['3. Revisar cupom de frete', 'ICE 6,3']],
+    referencia: 'Começar pela ação 1. A ação 3 aparece porque o cupom já reduz margem sem ganho identificado.' },
+];
+
+const state = { history: [], stage: 'abordagem', ai: null, aiChecked: false, busy: false, selected: ANALYSES[0].id, raioxDone: {} };
+const $ = id => document.getElementById(id);
+
+function setStatus(msg) { $('status').textContent = msg; }
+
+function renderChecks() {
+  const ul = $('checks');
+  ul.innerHTML = '';
+  (STAGE_CHECKS[state.stage] || []).forEach(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+}
+
+function addMsg(role, text) {
+  const chat = $('chat');
+  const empty = chat.querySelector('.empty');
+  if (empty) empty.remove();
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'me' ? 'me' : 'them');
+  const who = document.createElement('div');
+  who.className = 'who';
+  who.textContent = role === 'me' ? 'Você (GrowData)' : 'Luciana';
+  const body = document.createElement('div');
+  body.textContent = text;
+  div.appendChild(who);
+  div.appendChild(body);
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return body;
+}
+
+function transcript() {
+  return state.history.map(m => (m.role === 'me' ? 'Vendedora GrowData: ' : 'Luciana: ') + m.text).join('\n');
+}
+
+function updateButtons() {
+  const ready = !!state.ai && !state.busy;
+  $('send').disabled = !ready;
+  $('coachBtn').disabled = !ready || !state.history.some(m => m.role === 'me');
+}
+
+async function askLead(userText) {
+  const stageNote = 'Etapa atual: ' + $('stageSel').selectedOptions[0].textContent + '.';
+  const prompt = LEAD_BRIEF + '\n\n' + stageNote
+    + '\n\nConversa até agora:\n' + (transcript() || '(vazia, ainda não há mensagens)')
+    + '\n\nÚltima mensagem da vendedora: ' + userText
+    + '\n\nResponda somente com a fala da Luciana.';
+  const body = addMsg('them', '…');
+  let text = '';
+  try {
+    const res = await state.ai([{ role: 'user', content: prompt }], {
+      cache: false,
+      onText: ({ text: t }) => { body.textContent = t; },
+    });
+    text = (res && res.text) || '';
+  } catch (e) {
+    text = '(a Luciana não respondeu agora. Tente de novo.)';
+  }
+  body.textContent = text.trim() || '(sem resposta)';
+  state.history.push({ role: 'lead', text: body.textContent });
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+async function coach(brief, payload) {
+  const prompt = brief + '\n\n' + payload + '\n\nResponda SOMENTE com JSON neste formato, sem texto fora dele: {"nota": número de 0 a 10, "pontos_fortes": ["..."], "melhorias": ["..."], "reescrita": "..."}';
+  const res = await state.ai([{ role: 'user', content: prompt }], { cache: false });
+  const raw = (res && res.text) || '';
+  const start = raw.indexOf('{'), end = raw.lastIndexOf('}');
+  return JSON.parse(raw.slice(start, end + 1));
+}
+
+function renderCoach(box, data) {
+  box.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'coach';
+  const score = document.createElement('div');
+  score.className = 'score';
+  score.textContent = 'Nota: ' + data.nota + ' / 10';
+  wrap.appendChild(score);
+  [['Pontos fortes', data.pontos_fortes], ['Melhorias', data.melhorias]].forEach(([title, arr]) => {
+    if (!arr || !arr.length) return;
+    const h = document.createElement('div');
+    h.style.marginTop = '6px';
+    h.innerHTML = '<b></b>';
+    h.querySelector('b').textContent = title;
+    wrap.appendChild(h);
+    const ul = document.createElement('ul');
+    arr.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    wrap.appendChild(ul);
+  });
+  if (data.reescrita) {
+    const h = document.createElement('div');
+    h.style.marginTop = '6px';
+    h.innerHTML = '<b>Versão sugerida:</b>';
+    const p = document.createElement('div');
+    p.style.whiteSpace = 'pre-wrap';
+    p.textContent = data.reescrita;
+    wrap.appendChild(h);
+    wrap.appendChild(p);
+  }
+  box.appendChild(wrap);
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('input').value.trim();
+  if (!text || state.busy || !state.ai) return;
+  $('input').value = '';
+  state.busy = true; updateButtons();
+  addMsg('me', text);
+  state.history.push({ role: 'me', text });
+  await askLead(text);
+  state.busy = false; updateButtons();
+});
+
+$('input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('form').requestSubmit(); }
+});
+
+$('coachBtn').addEventListener('click', async () => {
+  const lastMe = [...state.history].reverse().find(m => m.role === 'me');
+  if (!lastMe || state.busy) return;
+  state.busy = true; updateButtons();
+  const box = $('coachOut');
+  box.innerHTML = '<p class="notice">O coach está avaliando…</p>';
+  try {
+    const brief = 'Você é coach de vendas de uma consultoria de dados para vendedores de marketplace. Avalie a última mensagem da vendedora na etapa "' + $('stageSel').selectedOptions[0].textContent + '", com base no checklist: ' + (STAGE_CHECKS[state.stage] || []).join(' | ') + '. Seja direto e específico, em português.';
+    const data = await coach(brief, 'Conversa até agora:\n' + transcript());
+    renderCoach(box, data);
+  } catch (e) {
+    box.innerHTML = '<p class="notice">Não consegui avaliar agora. Tente de novo.</p>';
+  }
+  state.busy = false; updateButtons();
+});
+
+$('stageSel').addEventListener('change', () => {
+  state.stage = $('stageSel').value;
+  renderChecks();
+});
+
+$('reset').addEventListener('click', () => {
+  state.history = [];
+  $('chat').innerHTML = '<p class="empty">Escreva a primeira mensagem para a Luciana. Cite um achado específico do anúncio de organizador de talheres: 4 perguntas sobre dimensões, nenhuma respondida no título.</p>';
+  $('coachOut').innerHTML = '';
+  updateButtons();
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const isConv = btn.dataset.tab === 'conv';
+    $('tabConv').setAttribute('aria-selected', String(isConv));
+    $('tabRaiox').setAttribute('aria-selected', String(!isConv));
+    $('panelConv').hidden = !isConv;
+    $('side').hidden = !isConv;
+    $('panelRaiox').hidden = isConv;
+  });
+});
+
+function renderAnalyses() {
+  const host = $('analyses');
+  host.innerHTML = '';
+  ANALYSES.forEach(a => {
+    const card = document.createElement('button');
+    card.className = 'an' + (a.id === state.selected ? ' active' : '');
+    card.style.textAlign = 'left';
+    card.style.background = 'transparent';
+    card.style.color = 'var(--fg)';
+    card.innerHTML = '<div class="t"></div><div class="q"></div>';
+    card.querySelector('.t').textContent = a.nome;
+    card.querySelector('.q').textContent = a.pergunta;
+    card.addEventListener('click', () => { state.selected = a.id; renderAnalyses(); renderRaioxArea(); });
+    host.appendChild(card);
+  });
+}
+
+function renderRaioxArea() {
+  const a = ANALYSES.find(x => x.id === state.selected);
+  const area = $('raioxArea');
+  area.innerHTML = '';
+  const h = document.createElement('div');
+  h.innerHTML = '<span class="pill"></span>';
+  h.querySelector('.pill').textContent = 'Dados da análise';
+  area.appendChild(h);
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th>Item</th><th style="text-align:right">Valor</th></tr></thead><tbody></tbody>';
+  const tb = table.querySelector('tbody');
+  a.dados.forEach(([k, v]) => {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = k;
+    const td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = v;
+    tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+  });
+  area.appendChild(table);
+  const label = document.createElement('p');
+  label.className = 'notice';
+  label.style.marginTop = '12px';
+  label.textContent = 'Escreva a sua conclusão: o que esses dados dizem e o que você faria com eles?';
+  area.appendChild(label);
+  const ta = document.createElement('textarea');
+  ta.id = 'concl';
+  ta.rows = 3;
+  ta.placeholder = 'Ex.: ...';
+  area.appendChild(ta);
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.style.marginTop = '8px';
+  const send = document.createElement('button');
+  send.className = 'btn';
+  send.textContent = 'Avaliar minha conclusão';
+  send.disabled = !state.ai;
+  const reveal = document.createElement('button');
+  reveal.className = 'btn ghost';
+  reveal.textContent = 'Ver referência';
+  row.appendChild(send); row.appendChild(reveal);
+  area.appendChild(row);
+  const out = document.createElement('div');
+  area.appendChild(out);
+  reveal.addEventListener('click', () => {
+    out.innerHTML = '';
+    const r = document.createElement('div');
+    r.className = 'ref';
+    r.textContent = a.referencia;
+    out.appendChild(r);
+  });
+  send.addEventListener('click', async () => {
+    const txt = ta.value.trim();
+    if (!txt || !state.ai) return;
+    send.disabled = true;
+    out.innerHTML = '<p class="notice">O coach está avaliando…</p>';
+    try {
+      const brief = 'Você é coach de análise de dados para vendedores de marketplace. Avalie a conclusão de um estudante sobre a análise "' + a.nome + '". Pergunta da análise: ' + a.pergunta + '. Dados: ' + a.dados.map(([k, v]) => k + ' = ' + v).join('; ') + '. Referência correta: ' + a.referencia + '. Verifique se a conclusão usa os números, se não tira conclusão além dos dados e se propõe uma ação. Seja direto, em português.';
+      const data = await coach(brief, 'Conclusão do estudante: ' + txt);
+      renderCoach(out, data);
+    } catch (e) {
+      out.innerHTML = '<p class="notice">Não consegui avaliar agora. Tente de novo.</p>';
+    }
+    send.disabled = !state.ai;
+  });
+}
+
+async function loadAi() {
+  let ai = null;
+  try {
+    const claude = window.claude;
+    ai = claude && claude.use ? await claude.use('sample') : null;
+  } catch (e) { ai = null; }
+  state.ai = ai;
+  if (ai) {
+    setStatus('Recurso de IA ativo: a Luciana e o coach respondem ao vivo.');
+    $('chat').querySelectorAll('.empty').forEach(el => el.textContent = 'Escreva a primeira mensagem para a Luciana. Cite um achado específico do anúncio de organizador de talheres: 4 perguntas sobre dimensões, nenhuma respondida no título.');
+  } else {
+    setStatus('O recurso de IA não está disponível nesta visualização. Você ainda pode praticar o Raio-X com a referência, e o roteiro das conversas está no documento de simulação.');
+    const chat = $('chat');
+    if (!chat.querySelector('.msg')) chat.innerHTML = '<p class="empty">A conversa com a Luciana precisa do recurso de IA, que não está disponível agora. Use a aba Raio-X para praticar.</p>';
+  }
+  updateButtons();
+  renderRaioxArea();
+}
+
+$('chat').innerHTML = '<p class="empty">Carregando a Luciana…</p>';
+renderChecks();
+renderAnalyses();
+renderRaioxArea();
+updateButtons();
+loadAi();
+</script>
+
+</body></html>

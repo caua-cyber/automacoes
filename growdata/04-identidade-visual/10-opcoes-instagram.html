@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grodata · 10 opções de identidade visual para o Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@700&family=DM+Sans:wght@500;700&family=Fraunces:wght@700;900&family=Inter:wght@400;600;700&family=Lexend:wght@500;700&family=Manrope:wght@700;800&family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@700;800&family=Sora:wght@600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B1B1F;
+    --muted: #5E5E68;
+    --line: #E4E4EA;
+    --bg-page: #F7F7F5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg-page);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .lead { color: var(--muted); max-width: 760px; margin: 0 0 28px; font-size: 16px; }
+  .callout {
+    background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid #0F766E;
+    border-radius: 10px; padding: 16px 18px; margin: 0 0 32px; font-size: 15px;
+  }
+  .callout strong { color: #0B3D3A; }
+
+  /* ---------- Opções ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+  .opt {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .opt header { display: flex; gap: 12px; align-items: baseline; }
+  .opt .n { font-size: 13px; font-weight: 700; color: var(--muted); min-width: 28px; }
+  .opt .tag { margin: 0; color: var(--muted); font-size: 14px; }
+  .swatches { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+  .swatches span { flex: 1; }
+  .hex { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted); margin-top: -6px; }
+  .hex code { background: #F1F1F4; padding: 1px 6px; border-radius: 4px; }
+
+  /* mini perfil de Instagram */
+  .ig {
+    background: var(--bg); color: var(--fg); border-radius: 12px; padding: 14px;
+    font-family: var(--bf);
+  }
+  .prof { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .av {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--ac); color: var(--bg);
+    display: grid; place-items: center; font-family: var(--hf); font-weight: 800; font-size: 26px;
+    flex: none;
+  }
+  .prof b { display: block; font-size: 15px; }
+  .prof small { font-size: 12px; opacity: .85; }
+  .feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tile {
+    aspect-ratio: 1 / 1; border-radius: var(--radius, 10px); padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--hf); font-weight: 800; font-size: 13px; line-height: 1.15;
+    overflow: hidden; position: relative;
+  }
+  .tile .small { font-family: var(--bf); font-weight: 600; font-size: 10px; opacity: .85; letter-spacing: .02em; }
+  .tile.a { background: var(--ac); color: var(--bg); }
+  .tile.b { background: var(--paper); color: var(--fg); border: 1px solid var(--ac2); }
+  .tile.c { background: var(--fg); color: var(--bg); }
+
+  dl { margin: 0; display: grid; gap: 8px; font-size: 14px; }
+  dt { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  dd { margin: 0 0 4px; }
+
+  /* ---------- Estratégia ---------- */
+  .section-title { font-size: 26px; margin: 56px 0 6px; letter-spacing: -0.01em; }
+  .section-sub { color: var(--muted); margin: 0 0 22px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card p, .card li { font-size: 15px; margin: 0 0 8px; }
+  .card ul { padding-left: 18px; margin: 0; }
+  .card .pill {
+    display: inline-block; font-size: 12px; font-weight: 700; background: #EAF5F3; color: #0B3D3A;
+    border-radius: 999px; padding: 3px 10px; margin: 0 6px 6px 0;
+  }
+  .do { color: #0F6B3A; font-weight: 700; }
+  .dont { color: #A11D33; font-weight: 700; }
+  .note { font-size: 13px; color: var(--muted); }
+  .mission {
+    background: #0F4C5C; color: #FFF8E7; border-radius: 16px; padding: 26px; margin-top: 16px;
+  }
+  .mission h3 { color: #F6B93B; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  .mission p { font-size: 19px; line-height: 1.45; margin: 0 0 10px; font-weight: 600; }
+  .mission small { opacity: .85; font-size: 14px; }
+  .checks li { margin-bottom: 6px; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+
+  /* ---------- As 10 opções ---------- */
+
+  /* 01 Sinal Verde: tech, escuro, verde-limão */
+  .o1 .tile.a { background: #C6F432; color: #0E0E10; border-radius: 4px; }
+  .o1 .tile.c { background: #2A2A31; color: #F4F4F1; border-radius: 4px; }
+  .o1 .tile.b { border-radius: 4px; }
+
+  /* 02 Relatório de Bairro: papel, tipografia editorial */
+  .o2 .tile.b {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 18px, #E7DFCB 18px 19px);
+  }
+  .o2 .tile.a { background: #E0533D; color: #FBF8F1; }
+
+  /* 03 Mapa do Bairro: pontilhado de mapa */
+  .o3 .tile.b { border-style: dashed; border-width: 2px; }
+  .o3 .tile.a { background: #F6B93B; color: #0F4C5C; border-radius: 50% 50% 14px 14px; }
+
+  /* 04 Gráfico que Cresce: barras */
+  .o4 .tile.c::after {
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: 10px; height: 26px;
+    background: linear-gradient(90deg, #FF7A3D 0 20%, transparent 20% 24%, #FF7A3D 24% 44%, transparent 44% 48%, #FFC857 48% 70%, transparent 70% 74%, #FFC857 74% 100%);
+    opacity: .9;
+  }
+  .o4 .tile.a { background: #FF7A3D; color: #1E1B3A; }
+
+  /* 05 Cozinha de Dados: tomate e verde-oliva */
+  .o5 .tile { border-radius: 18px; }
+  .o5 .tile.a { background: #D7263D; color: #FFFFFF; }
+  .o5 .tile.c { background: #2E7D5B; color: #FFFFFF; }
+
+  /* 06 Preto e Branco: uma cor só */
+  .o6 .tile { border-radius: 0; }
+  .o6 .tile.a { background: #0057FF; color: #FFFFFF; }
+  .o6 .tile.c { background: #111111; color: #FFFFFF; }
+
+  /* 07 Caderno do Fundador: escrita à mão */
+  .o7 .tile { border-radius: 6px; transform: rotate(-1.5deg); }
+  .o7 .tile.b { background-image: repeating-linear-gradient(to bottom, transparent 0 17px, #CFE0F8 17px 18px); }
+  .o7 .tile.a { background: #3D7AED; color: #FFFFFF; transform: rotate(1.2deg); }
+  .o7 .tile, .o7 .tile .small { font-family: Caveat, cursive; }
+  .o7 .tile { font-size: 17px; }
+
+  /* 08 Noite de Fatec: neon */
+  .o8 .tile { box-shadow: 0 0 14px rgba(0, 229, 255, .35); }
+  .o8 .tile.a { background: #00E5FF; color: #070B1F; }
+  .o8 .tile.c { background: #FF2E88; color: #FFFFFF; box-shadow: 0 0 14px rgba(255, 46, 136, .45); }
+
+  /* 09 Selo de Avaliação: estrelas */
+  .o9 .tile.a { background: #0F766E; color: #FFFFFF; }
+  .o9 .stars { color: #F5B700; font-size: 14px; letter-spacing: 2px; }
+  .o9 .tile.b { border: 2px solid #F5B700; }
+
+  /* 10 Broto: orgânico */
+  .o10 .tile { border-radius: 28px 4px 28px 4px; }
+  .o10 .tile.a { background: #2F7D4A; color: #FFFFFF; }
+  .o10 .tile.c { background: #1F3A24; color: #C8E6A0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Grodata · 10 opções de identidade visual</h1>
+  <p class="lead">Grodata = <em>grow</em> + <em>data</em>: crescer com dados. Cada opção mostra um perfil de Instagram de exemplo com os mesmos três posts, para você comparar só o visual. Escolha uma principal e uma reserva.</p>
+
+  <div class="callout">
+    <strong>Antes de escolher:</strong> o seu plano do fim de semana manda não gastar tempo com "logo perfeito" nesta semana. Trate qualquer opção aqui como <strong>identidade provisória</strong>: suficiente para a bio, a foto de perfil e os posts de lançamento. Ajuste depois, com os primeiros clientes.
+  </div>
+
+  <section class="grid">
+
+    <!-- 01 -->
+    <article class="opt o1" style="--bg:#0E0E10;--fg:#F4F4F1;--ac:#C6F432;--ac2:#2A2A31;--paper:#1A1A1F;--hf:'Space Grotesk',sans-serif;--bf:'Inter',sans-serif;--radius:4px;">
+      <header><span class="n">01</span><div><h2>Sinal Verde</h2><p class="tag">Escuro, técnico, direto. Verde-limão como sinal de "pronto".</p></div></header>
+      <div class="swatches"><span style="background:#0E0E10"></span><span style="background:#1A1A1F"></span><span style="background:#2A2A31"></span><span style="background:#C6F432"></span><span style="background:#F4F4F1"></span></div>
+      <div class="hex"><code>#0E0E10</code><code>#C6F432</code><code>#F4F4F1</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Clareza técnica, velocidade, entrega rápida.</dd></div>
+        <div><dt>Combina com você</dt><dd>Mostra o lado de dados e automação sem parecer frio. Pode ser um pouco "de programador" para o dono de restaurante.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 02 -->
+    <article class="opt o2" style="--bg:#F4EEE1;--fg:#14233B;--ac:#14233B;--ac2:#C9B98F;--paper:#FBF8F1;--hf:'Fraunces',serif;--bf:'Inter',sans-serif;--radius:8px;">
+      <header><span class="n">02</span><div><h2>Relatório de Bairro</h2><p class="tag">Cara de documento sério, como o relatório de 1 página.</p></div></header>
+      <div class="swatches"><span style="background:#F4EEE1"></span><span style="background:#FBF8F1"></span><span style="background:#C9B98F"></span><span style="background:#14233B"></span><span style="background:#E0533D"></span></div>
+      <div class="hex"><code>#F4EEE1</code><code>#14233B</code><code>#E0533D</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Confiança, seriedade, método. Parece relatório que se lê com calma.</dd></div>
+        <div><dt>Combina com você</dt><dd>Encaixa com a ideia de entregar um documento de 1 página. Pode passar a sensação de "empresa grande" para um perfil novo.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 03 -->
+    <article class="opt o3" style="--bg:#0F4C5C;--fg:#FFF8E7;--ac:#F6B93B;--ac2:#E36414;--paper:#1B6677;--hf:'DM Sans',sans-serif;--bf:'DM Sans',sans-serif;--radius:14px;">
+      <header><span class="n">03</span><div><h2>Mapa do Bairro</h2><p class="tag">Pontilhado de mapa e cores quentes. Fala de lugar.</p></div></header>
+      <div class="swatches"><span style="background:#0F4C5C"></span><span style="background:#1B6677"></span><span style="background:#F6B93B"></span><span style="background:#E36414"></span><span style="background:#FFF8E7"></span></div>
+      <div class="hex"><code>#0F4C5C</code><code>#F6B93B</code><code>#E36414</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Proximidade, território local, "conheço o seu bairro".</dd></div>
+        <div><dt>Combina com você</dt><dd>Liga o perfil à Grande SP Oeste (Alphaville, Barueri, Santana de Parnaíba). Mostra menos o lado tech.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 04 -->
+    <article class="opt o4" style="--bg:#1E1B3A;--fg:#FFFFFF;--ac:#FF7A3D;--ac2:#FFC857;--paper:#2B2757;--hf:'Bricolage Grotesque',sans-serif;--bf:'Inter',sans-serif;--radius:12px;">
+      <header><span class="n">04</span><div><h2>Gráfico que Cresce</h2><p class="tag">Barras subindo como sinal de crescimento. Ligado ao "grow".</p></div></header>
+      <div class="swatches"><span style="background:#1E1B3A"></span><span style="background:#2B2757"></span><span style="background:#FF7A3D"></span><span style="background:#FFC857"></span><span style="background:#FFFFFF"></span></div>
+      <div class="hex"><code>#1E1B3A</code><code>#FF7A3D</code><code>#FFC857</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Crescimento, energia, resultado.</dd></div>
+        <div><dt>Combina com você</dt><dd>Traduz bem a missão de "fazer crescer". Risco de parecer agência de marketing tradicional.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 05 -->
+    <article class="opt o5" style="--bg:#FFF1E6;--fg:#3B1F1A;--ac:#D7263D;--ac2:#2E7D5B;--paper:#FFFFFF;--hf:'Outfit',sans-serif;--bf:'Outfit',sans-serif;--radius:18px;">
+      <header><span class="n">05</span><div><h2>Cozinha de Dados</h2><p class="tag">Tomate e verde-oliva, familiar para quem tem restaurante.</p></div></header>
+      <div class="swatches"><span style="background:#FFF1E6"></span><span style="background:#FFFFFF"></span><span style="background:#D7263D"></span><span style="background:#2E7D5B"></span><span style="background:#3B1F1A"></span></div>
+      <div class="hex"><code>#FFF1E6</code><code>#D7263D</code><code>#2E7D5B</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Acolhimento, linguagem de cozinha, cara de quem já entrou num restaurante.</dd></div>
+        <div><dt>Combina com você</dt><dd>Fala direto com o público-alvo. Risco: virar marca de gastronomia e não de dados.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 06 -->
+    <article class="opt o6" style="--bg:#FFFFFF;--fg:#111111;--ac:#0057FF;--ac2:#E6E6E6;--paper:#F5F5F5;--hf:'Manrope',sans-serif;--bf:'Manrope',sans-serif;--radius:0px;">
+      <header><span class="n">06</span><div><h2>Preto e Branco</h2><p class="tag">Minimalista, com uma cor de destaque só (azul).</p></div></header>
+      <div class="swatches"><span style="background:#FFFFFF;border-right:1px solid #E4E4EA"></span><span style="background:#F5F5F5"></span><span style="background:#E6E6E6"></span><span style="background:#111111"></span><span style="background:#0057FF"></span></div>
+      <div class="hex"><code>#111111</code><code>#0057FF</code><code>#F5F5F5</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Seriedade, objetividade, "sem enfeite".</dd></div>
+        <div><dt>Combina com você</dt><dd>Fácil de manter sozinho e barato de produzir. Pouco caráter: a personalidade ficaria por conta dos textos.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 07 -->
+    <article class="opt o7" style="--bg:#FBF3E4;--fg:#2D2A26;--ac:#3D7AED;--ac2:#CFE0F8;--paper:#FFFDF7;--hf:'Caveat',cursive;--bf:'Inter',sans-serif;--radius:6px;">
+      <header><span class="n">07</span><div><h2>Caderno do Fundador</h2><p class="tag">Letra à mão, papel pautado. Marca com cara de gente.</p></div></header>
+      <div class="swatches"><span style="background:#FBF3E4"></span><span style="background:#FFFDF7"></span><span style="background:#CFE0F8"></span><span style="background:#3D7AED"></span><span style="background:#2D2A26"></span></div>
+      <div class="hex"><code>#FBF3E4</code><code>#3D7AED</code><code>#2D2A26</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av" style="font-family:Caveat,cursive;font-size:30px">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Pessoal, honesto, "feito por alguém que aparece".</dd></div>
+        <div><dt>Combina com você</dt><dd>É a opção mais pessoal: o fundador jovem, estudante de Dados, que analisa restaurantes da região. Cuidado para não parecer amador; use com textos bem objetivos.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 08 -->
+    <article class="opt o8" style="--bg:#070B1F;--fg:#E8F1FF;--ac:#00E5FF;--ac2:#FF2E88;--paper:#0E1638;--hf:'Sora',sans-serif;--bf:'Sora',sans-serif;--radius:12px;">
+      <header><span class="n">08</span><div><h2>Noite de Fatec</h2><p class="tag">Fundo azul-noite, neon ciano e rosa. Tech e IA.</p></div></header>
+      <div class="swatches"><span style="background:#070B1F"></span><span style="background:#0E1638"></span><span style="background:#00E5FF"></span><span style="background:#FF2E88"></span><span style="background:#E8F1FF"></span></div>
+      <div class="hex"><code>#070B1F</code><code>#00E5FF</code><code>#FF2E88</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Dados, IA, modernidade, energia de startup.</dd></div>
+        <div><dt>Combina com você</dt><dd>Lembra a sua rotina de estudo e de tecnologia. Pode afastar um dono de restaurante mais tradicional.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 09 -->
+    <article class="opt o9" style="--bg:#FFFFFF;--fg:#0B3D3A;--ac:#0F766E;--ac2:#F5B700;--paper:#F0FAF8;--hf:'Plus Jakarta Sans',sans-serif;--bf:'Plus Jakarta Sans',sans-serif;--radius:14px;">
+      <header><span class="n">09</span><div><h2>Selo de Avaliação</h2><p class="tag">Estrelas e selo, ligados às avaliações que o diagnóstico analisa.</p></div></header>
+      <div class="swatches"><span style="background:#FFFFFF;border-right:1px solid #E4E4EA"></span><span style="background:#F0FAF8"></span><span style="background:#0F766E"></span><span style="background:#F5B700"></span><span style="background:#0B3D3A"></span></div>
+      <div class="hex"><code>#0F766E</code><code>#F5B700</code><code>#0B3D3A</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="stars">★★★★★</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="stars">★★★★☆</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Confiança, reputação, o que o cliente vê antes de entrar.</dd></div>
+        <div><dt>Combina com você</dt><dd>Liga a marca direto ao problema nº 1 do cliente (avaliações). Entende-se em 10 segundos.</dd></div>
+      </dl>
+    </article>
+
+    <!-- 10 -->
+    <article class="opt o10" style="--bg:#EEF3E6;--fg:#1F3A24;--ac:#2F7D4A;--ac2:#C8E6A0;--paper:#FFFFFF;--hf:'Lexend',sans-serif;--bf:'Lexend',sans-serif;--radius:28px;">
+      <header><span class="n">10</span><div><h2>Broto</h2><p class="tag">Verde orgânico, crescimento que sai do chão aos poucos.</p></div></header>
+      <div class="swatches"><span style="background:#EEF3E6"></span><span style="background:#FFFFFF"></span><span style="background:#C8E6A0"></span><span style="background:#2F7D4A"></span><span style="background:#1F3A24"></span></div>
+      <div class="hex"><code>#EEF3E6</code><code>#2F7D4A</code><code>#1F3A24</code></div>
+      <div class="ig">
+        <div class="prof"><div class="av">G</div><div><b>grodata</b><small>Dados para pequenos negócios serem únicos na região</small></div></div>
+        <div class="feed">
+          <div class="tile a">Onde seu negócio pode ser o único?<span class="small">Raio-X · 7 dias</span></div>
+          <div class="tile c">Raio-X Sem Igual<span class="small">Diagnóstico com dados</span></div>
+          <div class="tile b">Sua nota é 4,6. E a do concorrente?<span class="small">Avaliações</span></div>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Transmite</dt><dd>Crescimento gradual, cuidado, sustentável.</dd></div>
+        <div><dt>Combina com você</dt><dd>Reforça a ideia de crescer junto com o cliente, sem pressa. Pode parecer "eco" demais para o público de restaurante.</dd></div>
+      </dl>
+    </article>
+
+  </section>
+
+  <!-- ===================== ESTRATÉGIA ===================== -->
+  <h2 class="section-title">O que a marca transmite</h2>
+  <p class="section-sub">Base de texto para qualquer opção visual. Tudo aqui sai do plano de negócio, exceto onde está marcado como sugestão.</p>
+
+  <div class="mission">
+    <h3>Missão</h3>
+    <p>Mostrar, com dados, onde o pequeno negócio de alimentação pode ser o único da sua região, e só depois automatizar o que provar que vale a pena.</p>
+    <small>Base: posicionamento do plano ("A Grodata não vende robô...").</small>
+  </div>
+
+  <div class="cards" style="margin-top:16px">
+    <div class="card">
+      <h3>Visão <span class="note">(sugestão)</span></h3>
+      <p>Ser a consultoria de dados que o dono de restaurante da Grande SP Oeste consulta antes de gastar com tecnologia.</p>
+    </div>
+    <div class="card">
+      <h3>Propósito</h3>
+      <p>Fazer o trabalho de quem constrói sozinho ser visto. Essa é a frase de origem do projeto.</p>
+    </div>
+    <div class="card">
+      <h3>Valores</h3>
+      <ul>
+        <li><strong>Evidência antes de promessa.</strong> Cada afirmação tem dado ou fonte.</li>
+        <li><strong>Honestidade.</strong> O diagnóstico pode concluir que não vale automatizar.</li>
+        <li><strong>Simplicidade.</strong> Uma página, linguagem de dono.</li>
+        <li><strong>Presença.</strong> Quem entrega aparece.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Personalidade</h3>
+      <p><span class="pill">Direta</span><span class="pill">Curiosa</span><span class="pill">Didática</span><span class="pill">Humilde, sem ser tímida</span></p>
+      <p class="note">Não é: guru de marketing, "robô de atendimento", agência de IA que promete tudo.</p>
+    </div>
+    <div class="card">
+      <h3>Público e o que ele sente</h3>
+      <p>Dono de restaurante, hamburgueria, doceria ou delivery, com 50 a 2.000 avaliações e de 1 a 15 funcionários.</p>
+      <p><strong>Dor:</strong> "faço tudo certo e o concorrente vende mais"; avaliações negativas sem resposta.</p>
+    </div>
+    <div class="card">
+      <h3>Objetivos do Instagram</h3>
+      <ul>
+        <li>Fim de semana: 40 mensagens, 4 diagnósticos marcados, 1 Raio-X pago (R$197) ou 3 cases com depoimento.</li>
+        <li>Primeiros 30 dias: 3 cases em andamento e 2 Raio-X pagos acumulados.</li>
+        <li>Longo prazo: recorrência de R$3 a 5 mil por mês em 12 meses (projeção do plano).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pilares de conteúdo</h3>
+      <ul>
+        <li><strong>Dados do bairro:</strong> um insight por post, anonimizado ou autorizado.</li>
+        <li><strong>Casos:</strong> antes e depois, com depoimento em vídeo.</li>
+        <li><strong>Bastidores:</strong> o fundador estudando, analisando e montando relatórios.</li>
+        <li><strong>Dica de dono:</strong> uma ação prática que cabe em um dia.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tom de voz</h3>
+      <p class="do">Faça: "Sua nota é 4,6. O concorrente tem 4,8. Veja por quê."</p>
+      <p class="dont">Evite: "Transforme seu negócio com IA de ponta!"</p>
+      <p class="note">Frases curtas, "você", número com fonte, sem jargão sem explicação.</p>
+    </div>
+    <div class="card">
+      <h3>Atributos que a marca precisa transparecer</h3>
+      <p><span class="pill">Clareza</span><span class="pill">Evidência</span><span class="pill">Proximidade</span><span class="pill">Pragmatismo</span></p>
+      <p class="note">Se uma opção visual passa outra coisa (ex.: luxo, startup de IA), ela sai da lista.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Como escolher</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>1. Quem vai ver</h3>
+      <p>Pense no dono de restaurante rolando o feed no celular. Em 2 segundos, ele entende que é sobre o negócio dele?</p>
+    </div>
+    <div class="card">
+      <h3>2. O que você consegue manter</h3>
+      <p>Opções com 2 cores e 1 fonte são mais fáceis de repetir sozinho (06, 01, 09). As mais elaboradas (07, 04, 02) pedem mais tempo por post.</p>
+    </div>
+    <div class="card">
+      <h3>3. O que você quer parecer</h3>
+      <p>Se a prioridade é dado e método, vá de 02 ou 09. Se for proximidade e estudante que aparece, vá de 07 ou 03.</p>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Antes de publicar:</strong> verifique se o @grodata está livre no Instagram (o plano aponta isso como não verificado); registro.br (grodata.com.br, cerca de R$40 por ano, pode ser feito quando o primeiro cliente pagar); e busca de marca no INPI nas classes 35, 42 e 9. Os dados de mercado citados no plano são de guias de blog e de fontes públicas, e devem ser checados antes de virarem promessa no feed.
+  </footer>
+
+</div>
+</body>
+</html>

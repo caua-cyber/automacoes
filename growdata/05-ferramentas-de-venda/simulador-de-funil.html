@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulador de Funil GrowData</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #f5f7fa; --fg: #0e1a2b; --muted: #5a6678; --card: #ffffff; --line: #dfe5ee;
+  --accent: #1747c9; --accent-soft: #e6edfc; --ok: #13803c; --warn: #a15c07; --bad: #b42318;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1221; --fg: #e7edf7; --muted: #97a3b8; --card: #121b2e; --line: #23314b;
+    --accent: #8ab0ff; --accent-soft: #17264a; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1221; --fg: #e7edf7; --muted: #97a3b8; --card: #121b2e; --line: #23314b;
+  --accent: #8ab0ff; --accent-soft: #17264a; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 20px; padding-bottom: 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sub { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.grid { display: grid; gap: 16px; grid-template-columns: 340px 1fr; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+button.preset {
+  font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+}
+button.preset[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.preset:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.group { margin-bottom: 18px; }
+.group h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 8px; }
+.field { margin-bottom: 10px; }
+.field label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.field output { font-family: "JetBrains Mono", monospace; font-weight: 700; white-space: nowrap; }
+.field input[type=range] { width: 100%; accent-color: var(--accent); }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 16px; }
+.kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi .value { font-size: 26px; font-weight: 800; margin: 4px 0 2px; font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+.kpi .note { font-size: 12px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+td.num, th.num { text-align: right; font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.chip.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.chip.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.chip.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.diag { border-left: 4px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 8px; margin-bottom: 12px; }
+.diag b { color: var(--fg); }
+.mods { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.mod { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.mod.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.mod .t { font-weight: 700; margin-bottom: 2px; }
+.mod .d { color: var(--muted); }
+.note { color: var(--muted); font-size: 12px; }
+svg text { fill: var(--muted); font-size: 11px; font-family: Inter, sans-serif; }
+.bar-ok { fill: var(--ok); } .bar-bad { fill: var(--bad); } .line { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+.area { fill: var(--accent-soft); }
+.gridline { stroke: var(--line); stroke-width: 1; }
+.stack { display: grid; gap: 16px; }
+</style>
+
+<div class="wrap">
+  <h1>Simulador de funil GrowData</h1>
+  <p class="sub">Ajuste as premissas do funil, da operação e da receita. O painel recalcula o primeiro cliente, o caixa de 12 meses, as horas do fundador e o gargalo do funil. Todos os números são estimativas: troque as premissas pelos dados reais assim que tiver.</p>
+
+  <div class="presets" role="group" aria-label="Cenários prontos">
+    <button class="preset" data-preset="otimista" aria-pressed="false">Otimista</button>
+    <button class="preset" data-preset="realista" aria-pressed="true">Realista</button>
+    <button class="preset" data-preset="pessimista" aria-pressed="false">Pessimista</button>
+  </div>
+
+  <div class="grid">
+    <aside class="card" id="inputs" aria-label="Premissas">
+      <div class="field">
+        <label for="startDate">Data de início <span class="note">(1ª mensagem)</span></label>
+        <input id="startDate" type="date" value="2026-11-23">
+      </div>
+      <div id="groups"></div>
+    </aside>
+
+    <main class="stack">
+      <section class="kpis" aria-label="Indicadores principais">
+        <div class="card kpi"><div class="label">Primeiro cliente (mediana)</div><div class="value" id="kFirst">—</div><div class="note" id="kFirstDate"></div></div>
+        <div class="card kpi"><div class="label">Faixa do 1º cliente (P10–P90)</div><div class="value" id="kRange" style="font-size:20px">—</div><div class="note" id="kRangeNote"></div></div>
+        <div class="card kpi"><div class="label">Chance de ter 1 cliente em 6 meses</div><div class="value" id="kP6">—</div><div class="note">simulação de 800 cenários</div></div>
+        <div class="card kpi"><div class="label">Clientes ao fim de 12 meses</div><div class="value" id="kClients">—</div><div class="note">valor esperado, com cancelamento</div></div>
+        <div class="card kpi"><div class="label">Resultado acumulado em 12 meses</div><div class="value" id="kProfit">—</div><div class="note" id="kBreak"></div></div>
+        <div class="card kpi"><div class="label">Horas do fundador no mês 12</div><div class="value" id="kHours">—</div><div class="note" id="kHoursNote"></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Funil mensal (valor esperado)</h2>
+        <table>
+          <thead><tr><th>Etapa</th><th class="num">Taxa</th><th class="num">Volume/mês</th><th class="num">Status</th><th>Módulo</th></tr></thead>
+          <tbody id="funnel"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Gargalo e próxima análise</h2>
+        <div id="diag"></div>
+      </section>
+
+      <section class="card">
+        <h2>Clientes ativos e resultado por mês</h2>
+        <svg id="chartClients" viewBox="0 0 640 200" role="img" aria-label="Clientes ativos por mês" style="width:100%;height:auto"></svg>
+        <svg id="chartProfit" viewBox="0 0 640 200" role="img" aria-label="Resultado por mês" style="width:100%;height:auto;margin-top:12px"></svg>
+        <p class="note">Resultado = receita (fixo + variável) − custo da operação − custo por cliente − imposto.</p>
+      </section>
+
+      <section class="card">
+        <h2>Roteiro de módulos</h2>
+        <div class="mods" id="mods"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const WEEKS_PER_MONTH = 4.345;
+const HORIZON_WEEKS = 104;
+const RUNS = 800;
+
+const pct = v => (Math.round(v * 1000) / 10) + '%';
+const brl = v => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const num = v => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+
+const CFG = [
+  { g: 'Prospecção', items: [
+    { id: 'msgs', label: 'Mensagens personalizadas por semana', min: 5, max: 80, step: 1, fmt: v => v + ' /sem' },
+    { id: 'minMsg', label: 'Minutos por mensagem (pesquisa + envio)', min: 3, max: 30, step: 1, fmt: v => v + ' min' },
+    { id: 'resp', label: 'Taxa de resposta', min: 0, max: 0.3, step: 0.01, fmt: pct },
+  ]},
+  { g: 'Funil', items: [
+    { id: 'raiox', label: 'Dos que respondem, pedem Raio-X', min: 0, max: 1, step: 0.05, fmt: pct },
+    { id: 'chamada', label: 'Raio-X que vira chamada', min: 0, max: 1, step: 0.05, fmt: pct },
+    { id: 'piloto', label: 'Chamada que vira piloto', min: 0, max: 1, step: 0.05, fmt: pct },
+    { id: 'contrato', label: 'Piloto que vira Plano Ciclo', min: 0, max: 1, step: 0.05, fmt: pct },
+    { id: 'lag', label: 'Defasagem: 1ª mensagem até 1º contrato', min: 4, max: 20, step: 1, fmt: v => v + ' sem' },
+  ]},
+  { g: 'Operação (horas)', items: [
+    { id: 'hRaiox', label: 'Horas por Raio-X', min: 0.5, max: 8, step: 0.5, fmt: v => v + ' h' },
+    { id: 'hCliente', label: 'Horas de entrega por cliente/mês', min: 2, max: 20, step: 1, fmt: v => v + ' h' },
+    { id: 'hGestao', label: 'Horas de gestão e estudo/mês', min: 0, max: 30, step: 1, fmt: v => v + ' h' },
+    { id: 'horasMax', label: 'Capacidade de horas/mês', min: 40, max: 200, step: 5, fmt: v => v + ' h' },
+    { id: 'churn', label: 'Cancelamento mensal de clientes', min: 0, max: 0.2, step: 0.01, fmt: pct },
+  ]},
+  { g: 'Receita e custos', items: [
+    { id: 'fixo', label: 'Fixo mensal do Plano Ciclo', min: 300, max: 1500, step: 50, fmt: brl },
+    { id: 'ganho', label: 'Ganho de margem medido por cliente', min: 0, max: 1000, step: 10, fmt: brl },
+    { id: 'varPct', label: 'Percentual do ganho cobrado', min: 0, max: 0.3, step: 0.01, fmt: pct },
+    { id: 'teto', label: 'Teto do variável', min: 0, max: 1000, step: 10, fmt: brl },
+    { id: 'custoOp', label: 'Custo fixo da operação/mês', min: 0, max: 2000, step: 50, fmt: brl },
+    { id: 'custoCli', label: 'Custo variável por cliente/mês', min: 0, max: 200, step: 5, fmt: brl },
+    { id: 'imposto', label: 'Imposto sobre a receita', min: 0, max: 0.25, step: 0.005, fmt: pct },
+  ]},
+];
+
+const PRESETS = {
+  otimista: { resp: 0.15, raiox: 0.5, chamada: 0.5, piloto: 0.45, contrato: 0.5, lag: 8, churn: 0.02 },
+  realista: { resp: 0.10, raiox: 0.5, chamada: 0.4, piloto: 0.35, contrato: 0.4, lag: 9, churn: 0.03 },
+  pessimista: { resp: 0.05, raiox: 0.4, chamada: 0.3, piloto: 0.25, contrato: 0.3, lag: 12, churn: 0.05 },
+};
+
+const DEFAULTS = {
+  msgs: 40, minMsg: 10, resp: 0.10, raiox: 0.5, chamada: 0.4, piloto: 0.35, contrato: 0.4, lag: 9,
+  hRaiox: 3, hCliente: 12, hGestao: 10, horasMax: 100, churn: 0.03,
+  fixo: 700, ganho: 150, varPct: 0.10, teto: 300, custoOp: 500, custoCli: 30, imposto: 0.155,
+};
+
+const STAGES = [
+  { key: 'resp', label: 'Respondem à mensagem', th: 0.08, mod: 'M1 Prospecção', fix: 'Revisar o insight citado na mensagem. Testar 2 aberturas por semana e medir a resposta de cada uma.' },
+  { key: 'raiox', label: 'Pedem o Raio-X', th: 0.4, mod: 'M1 Prospecção', fix: 'A oferta gratuita não está clara. Deixar explícito o que o Raio-X entrega e em quantos dias.' },
+  { key: 'chamada', label: 'Raio-X vira chamada', th: 0.4, mod: 'M3 Análise + M7 Decisão', fix: 'O Raio-X não mostra um achado forte. Revisar o achado principal e a primeira página do relatório.' },
+  { key: 'piloto', label: 'Chamada vira piloto', th: 0.35, mod: 'M4 Hipótese + M6 Resultado esperado', fix: 'A proposta de piloto não tem projeção clara. Mostrar cenários pessimista, provável e otimista antes de pedir o aceite.' },
+  { key: 'contrato', label: 'Piloto vira Plano Ciclo', th: 0.4, mod: 'M7 Decisão + M8 Cobrança', fix: 'O cliente não vê o ganho medido. Mostrar o cálculo do variável e o resultado do teste com a linha de base.' },
+];
+
+const vals = {};
+const outs = {};
+
+function buildInputs() {
+  const host = document.getElementById('groups');
+  CFG.forEach(group => {
+    const wrap = document.createElement('div');
+    wrap.className = 'group';
+    const h = document.createElement('h3');
+    h.textContent = group.g;
+    wrap.appendChild(h);
+    group.items.forEach(it => {
+      const field = document.createElement('div');
+      field.className = 'field';
+      const lab = document.createElement('label');
+      lab.htmlFor = 'in_' + it.id;
+      lab.textContent = it.label;
+      const out = document.createElement('output');
+      out.id = 'out_' + it.id;
+      lab.appendChild(out);
+      const inp = document.createElement('input');
+      inp.type = 'range';
+      inp.id = 'in_' + it.id;
+      inp.min = it.min; inp.max = it.max; inp.step = it.step;
+      inp.value = DEFAULTS[it.id];
+      inp.addEventListener('input', () => { setPresetPressed(null); update(); });
+      field.appendChild(lab);
+      field.appendChild(inp);
+      wrap.appendChild(field);
+      vals[it.id] = DEFAULTS[it.id];
+      outs[it.id] = it;
+    });
+    host.appendChild(wrap);
+  });
+}
+
+function readInputs() {
+  Object.keys(vals).forEach(id => {
+    const el = document.getElementById('in_' + id);
+    vals[id] = parseFloat(el.value);
+    const o = document.getElementById('out_' + id);
+    o.textContent = outs[id].fmt(vals[id]);
+  });
+}
+
+function setInputs(obj) {
+  Object.keys(obj).forEach(id => {
+    const el = document.getElementById('in_' + id);
+    if (el) el.value = obj[id];
+  });
+}
+
+function setPresetPressed(name) {
+  document.querySelectorAll('button.preset').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.preset === name));
+  });
+}
+
+function expectedMonthly(p) {
+  const weekly = p.msgs * p.resp * p.raiox * p.chamada * p.piloto * p.contrato;
+  const cw = 1 - Math.pow(1 - p.churn, 1 / WEEKS_PER_MONTH);
+  const weeks = 52;
+  const activeW = [];
+  let active = 0;
+  for (let t = 0; t < weeks; t++) {
+    const arr = t >= p.lag ? weekly : 0;
+    active = active * (1 - cw) + arr;
+    activeW.push(active);
+  }
+  const months = [];
+  for (let m = 0; m < 12; m++) {
+    const idx = Math.min(weeks - 1, Math.round(WEEKS_PER_MONTH * (m + 1)) - 1);
+    const clients = activeW[idx];
+    const receita = clients * (p.fixo + Math.min(p.varPct * p.ganho, p.teto));
+    const custo = p.custoOp + clients * p.custoCli + p.imposto * receita;
+    const horas = p.msgs * WEEKS_PER_MONTH * p.minMsg / 60
+      + p.msgs * WEEKS_PER_MONTH * p.resp * p.raiox * p.hRaiox
+      + clients * p.hCliente + p.hGestao;
+    months.push({ clients, receita, custo, lucro: receita - custo, horas });
+  }
+  return { months, weekly };
+}
+
+function monteCarloFirst(p) {
+  const s = p.resp * p.raiox * p.chamada * p.piloto * p.contrato;
+  const pWeek = 1 - Math.pow(1 - s, p.msgs);
+  const arrivals = [];
+  for (let r = 0; r < RUNS; r++) {
+    let w;
+    if (pWeek <= 0) { w = Infinity; }
+    else if (pWeek >= 1) { w = 0; }
+    else {
+      const u = Math.random() || 1e-12;
+      w = Math.floor(Math.log(u) / Math.log(1 - pWeek));
+    }
+    const arrival = w + p.lag;
+    arrivals.push(arrival < HORIZON_WEEKS ? arrival : Infinity);
+  }
+  arrivals.sort((a, b) => a - b);
+  const q = x => arrivals[Math.min(arrivals.length - 1, Math.floor(x * (arrivals.length - 1)))];
+  const within26 = arrivals.filter(a => a <= 26).length / arrivals.length;
+  const none = arrivals.filter(a => a === Infinity).length / arrivals.length;
+  return { p10: q(0.10), p50: q(0.50), p90: q(0.90), within26, none };
+}
+
+function weeksToDate(weeks, startStr) {
+  const d = new Date(startStr + 'T00:00:00');
+  d.setDate(d.getDate() + Math.round(weeks * 7));
+  return d.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+}
+
+function fmtWeeks(w) {
+  if (w === Infinity || w === undefined || isNaN(w)) return '—';
+  return num(w / WEEKS_PER_MONTH) + ' meses';
+}
+
+function stageRates(p) {
+  return {
+    resp: p.resp, raiox: p.raiox, chamada: p.chamada, piloto: p.piloto, contrato: p.contrato,
+  };
+}
+
+function renderFunnel(p) {
+  const msgs = p.msgs * WEEKS_PER_MONTH;
+  const resp = msgs * p.resp;
+  const raiox = resp * p.raiox;
+  const chamada = raiox * p.chamada;
+  const piloto = chamada * p.piloto;
+  const contrato = piloto * p.contrato;
+  const volumes = { resp, raiox, chamada, piloto, contrato };
+  const rates = stageRates(p);
+  const tbody = document.getElementById('funnel');
+  tbody.innerHTML = '';
+  const rows = [
+    { label: 'Mensagens enviadas', rate: '—', vol: msgs, mod: 'M1 Prospecção' },
+    ...STAGES.map(s => ({ label: s.label, rate: rates[s.key], vol: volumes[s.key], mod: s.mod, key: s.key, th: s.th })),
+    { label: 'Novos Plano Ciclo', rate: '—', vol: contrato, mod: 'M8 Cobrança' },
+  ];
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    let status = '';
+    if (r.key) {
+      const ratio = r.rate / r.th;
+      const cls = ratio >= 1 ? 'ok' : ratio >= 0.7 ? 'warn' : 'bad';
+      const txt = ratio >= 1 ? 'dentro' : ratio >= 0.7 ? 'atenção' : 'gargalo';
+      status = '<span class="chip ' + cls + '">' + txt + '</span>';
+    }
+    tr.innerHTML = '<td>' + r.label + '</td>'
+      + '<td class="num">' + (r.rate === '—' ? '—' : pct(r.rate)) + '</td>'
+      + '<td class="num">' + num(r.vol) + '</td>'
+      + '<td class="num">' + status + '</td>'
+      + '<td class="note">' + r.mod + '</td>';
+    tbody.appendChild(tr);
+  });
+  return { rates };
+}
+
+function renderDiag(p) {
+  const scored = STAGES.map(s => ({ ...s, ratio: p[s.key] / s.th }));
+  const worst = scored.reduce((a, b) => (b.ratio < a.ratio ? b : a));
+  const box = document.getElementById('diag');
+  if (worst.ratio >= 1) {
+    box.innerHTML = '<div class="diag"><b>Funil dentro das referências.</b> Nenhuma etapa está abaixo do alvo. A próxima análise é medir o resultado real do primeiro teste (M5 e M7) e comparar com a projeção (M6).</div>';
+  } else {
+    box.innerHTML = '<div class="diag"><b>Gargalo: ' + worst.label + '</b> (' + pct(p[worst.key]) + ' contra alvo de ' + pct(worst.th) + ').<br>'
+      + '<b>Análise a fazer agora:</b> ' + worst.fix + '<br><span class="note">Módulo responsável: ' + worst.mod + '.</span></div>';
+  }
+  const others = scored.filter(s => s !== worst && s.ratio < 1).map(s => s.label);
+  if (others.length) {
+    box.innerHTML += '<p class="note">Outras etapas abaixo do alvo: ' + others.join(', ') + '.</p>';
+  }
+  const hoursNote = '';
+  return { worst };
+}
+
+function drawLine(svgId, values, labels) {
+  const svg = document.getElementById(svgId);
+  const W = 640, H = 200, P = { l: 44, r: 12, t: 12, b: 28 };
+  const max = Math.max(1, ...values) * 1.1;
+  const x = i => P.l + (i / (values.length - 1)) * (W - P.l - P.r);
+  const y = v => P.t + (1 - v / max) * (H - P.t - P.b);
+  let s = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = (max / 4) * k;
+    s += '<line class="gridline" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>';
+    s += '<text x="' + (P.l - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + num(v) + '</text>';
+  }
+  const pts = values.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  s += '<polygon class="area" points="' + P.l + ',' + y(0) + ' ' + pts + ' ' + x(values.length - 1) + ',' + y(0) + '"/>';
+  s += '<polyline class="line" points="' + pts + '"/>';
+  labels.forEach((l, i) => { if (i % 2 === 0) s += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + l + '</text>'; });
+  svg.innerHTML = s;
+}
+
+function drawBars(svgId, values, labels) {
+  const svg = document.getElementById(svgId);
+  const W = 640, H = 200, P = { l: 56, r: 12, t: 12, b: 28 };
+  const maxAbs = Math.max(1, ...values.map(v => Math.abs(v))) * 1.1;
+  const zeroY = P.t + (H - P.t - P.b) / 2;
+  const scale = (H - P.t - P.b) / 2 / maxAbs;
+  const bw = (W - P.l - P.r) / values.length;
+  let s = '<line class="gridline" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + zeroY + '" y2="' + zeroY + '"/>';
+  s += '<text x="' + (P.l - 6) + '" y="' + (zeroY + 4) + '" text-anchor="end">0</text>';
+  s += '<text x="' + (P.l - 6) + '" y="' + (P.t + 4) + '" text-anchor="end">' + num(maxAbs / 1.1) + '</text>';
+  s += '<text x="' + (P.l - 6) + '" y="' + (H - P.b + 4) + '" text-anchor="end">-' + num(maxAbs / 1.1) + '</text>';
+  values.forEach((v, i) => {
+    const h = Math.abs(v) * scale;
+    const x = P.l + i * bw + bw * 0.15;
+    const y = v >= 0 ? zeroY - h : zeroY;
+    s += '<rect class="' + (v >= 0 ? 'bar-ok' : 'bar-bad') + '" x="' + x + '" y="' + y + '" width="' + (bw * 0.7) + '" height="' + Math.max(1, h) + '" rx="2"/>';
+    if (i % 2 === 0) s += '<text x="' + (x + bw * 0.35) + '" y="' + (H - 8) + '" text-anchor="middle">' + labels[i] + '</text>';
+  });
+  svg.innerHTML = s;
+}
+
+function monthLabels(startStr) {
+  const out = [];
+  const d = new Date(startStr + 'T00:00:00');
+  for (let m = 0; m < 12; m++) {
+    const x = new Date(d.getFullYear(), d.getMonth() + m, 1);
+    out.push(x.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''));
+  }
+  return out;
+}
+
+function update() {
+  readInputs();
+  const p = Object.assign({}, vals);
+  const start = document.getElementById('startDate').value;
+  const exp = expectedMonthly(p);
+  const mc = monteCarloFirst(p);
+  const labels = monthLabels(start);
+
+  renderFunnel(p);
+  renderDiag(p);
+
+  const m12 = exp.months[11];
+  const totalProfit = exp.months.reduce((a, m) => a + m.lucro, 0);
+  const breakIdx = exp.months.findIndex(m => m.clients >= 1 && m.lucro >= 0);
+
+  document.getElementById('kFirst').textContent = fmtWeeks(mc.p50);
+  document.getElementById('kFirstDate').textContent = mc.p50 === Infinity ? 'sem contrato em 2 anos' : 'início estimado: ' + weeksToDate(mc.p50, start);
+  document.getElementById('kRange').textContent = fmtWeeks(mc.p10) + ' a ' + fmtWeeks(mc.p90);
+  document.getElementById('kRangeNote').textContent = mc.none > 0 ? pct(mc.none) + ' dos cenários sem cliente em 2 anos' : '10% mais rápido e 10% mais lento';
+  document.getElementById('kP6').textContent = pct(mc.within26);
+  document.getElementById('kClients').textContent = num(m12.clients);
+  const pEl = document.getElementById('kProfit');
+  pEl.textContent = brl(totalProfit);
+  pEl.style.color = totalProfit >= 0 ? 'var(--ok)' : 'var(--bad)';
+  document.getElementById('kBreak').textContent = breakIdx >= 0 ? 'equilíbrio no mês ' + (breakIdx + 1) : 'sem equilíbrio em 12 meses';
+  document.getElementById('kHours').textContent = num(m12.horas) + ' h';
+  const hoursPct = m12.horas / p.horasMax;
+  const hEl = document.getElementById('kHours');
+  hEl.style.color = hoursPct > 1 ? 'var(--bad)' : hoursPct > 0.85 ? 'var(--warn)' : 'var(--fg)';
+  document.getElementById('kHoursNote').textContent = hoursPct > 1
+    ? 'acima da capacidade de ' + p.horasMax + ' h: automatize antes de prospectar mais'
+    : pct(hoursPct) + ' da capacidade de ' + p.horasMax + ' h';
+
+  drawLine('chartClients', exp.months.map(m => m.clients), labels);
+  drawBars('chartProfit', exp.months.map(m => m.lucro), labels);
+
+  const mods = [
+    ['M1 Prospecção', 'Lead, mensagem, qualificação e Raio-X grátis.', ['resp', 'raiox']],
+    ['M2 Dados', 'Coleta agendada, camadas raw/clean/mart e checagens.', []],
+    ['M3 Análise', 'Benchmark, avaliações classificadas e lacunas.', ['chamada']],
+    ['M4 Hipótese', 'Hipótese escrita, ICE e regra de decisão.', ['piloto']],
+    ['M5 Teste', 'Experimento de 30 dias, sem mudanças paralelas.', []],
+    ['M6 Resultado esperado', 'Projeção em 3 cenários, antes do teste.', ['piloto']],
+    ['M7 Medição e decisão', 'Resultado real contra a projeção e relatório.', ['chamada', 'contrato']],
+    ['M8 Cobrança', 'Variável calculado e demonstrativo enviado.', ['contrato']],
+    ['M9 Aprendizado', 'Registro na base de experimentos.', []],
+  ];
+  const worstKey = STAGES.map(s => ({ k: s.key, r: p[s.key] / s.th })).reduce((a, b) => (b.r < a.r ? b : a)).k;
+  const modsEl = document.getElementById('mods');
+  modsEl.innerHTML = '';
+  mods.forEach(m => {
+    const div = document.createElement('div');
+    const active = m[2].includes(worstKey);
+    div.className = 'mod' + (active ? ' active' : '');
+    div.innerHTML = '<div class="t">' + m[0] + (active ? ' · foco agora' : '') + '</div><div class="d">' + m[1] + '</div>';
+    modsEl.appendChild(div);
+  });
+}
+
+document.querySelectorAll('button.preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const name = btn.dataset.preset;
+    setInputs(Object.assign({}, DEFAULTS, PRESETS[name]));
+    setPresetPressed(name);
+    update();
+  });
+});
+
+document.getElementById('startDate').addEventListener('change', update);
+
+buildInputs();
+setInputs(Object.assign({}, DEFAULTS, PRESETS.realista));
+update();
+</script>
+
+</body></html>

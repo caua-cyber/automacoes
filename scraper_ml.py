@@ -31,6 +31,18 @@ TEXTOS_PROIBIDOS_VENDEDOR: Tuple[str, ...] = (
     "ver loja",
 )
 
+# Só estas categorias têm sentido em "preço por unidade de volume/peso".
+# Em eletrônicos, "2.4g" é 2,4 GHz e não gramas, por exemplo.
+CATEGORIAS_COM_VOLUME = {
+    "Alimentos e Bebidas",
+    "Beleza e Cuidado Pessoal",
+    "Pet Shop",
+    "Saúde",
+    "Bebês",
+    "Agro",
+    "Acessórios para Veículos",
+}
+
 CATEGORIAS_ML: Dict[str, List[str]] = {
     "Acessórios para Veículos": [
         "Aces. de Carros e Caminhonetes",
@@ -545,6 +557,7 @@ class AvaliacaoItem:
     texto: str
     nota: Optional[float] = None
     data: Optional[str] = None
+    pais: Optional[str] = None
 
 
 @dataclass
@@ -840,12 +853,12 @@ class StealthBrowser:
             pass
 
         # 2) 'Ver todas as opiniões'
-        xp_ver_todas = (
-            "//a[contains(., 'Ver todas as opini') or contains(., 'Ver todas as avalia') "
-            "or contains(., 'Ver todos os coment')] | "
-            "//button[contains(., 'Ver todas as opini') or contains(., 'Ver todas as avalia') "
-            "or contains(., 'Ver todos os coment')]"
+        textos_ver_todas = (
+            "Ver todas as opini", "Ver todas as avalia", "Ver todos os coment",
+            "Mostrar todas as opini", "Mostrar todas as avalia", "Ver mais opini",
         )
+        cond = " or ".join(f"contains(., '{t}')" for t in textos_ver_todas)
+        xp_ver_todas = f"//a[{cond}] | //button[{cond}]"
         try:
             botoes = d.find_elements(By.XPATH, xp_ver_todas)
             if botoes:
@@ -931,6 +944,8 @@ class MercadoLivreScraper:
             return None
         if "," in limpo_raw:
             limpo = limpo_raw.replace(".", "").replace(",", ".")
+        elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", limpo_raw):
+            limpo = limpo_raw.replace(".", "")
         else:
             limpo = limpo_raw
         try:
@@ -938,6 +953,26 @@ class MercadoLivreScraper:
             return val if val > 0 else None
         except ValueError:
             return None
+
+    @staticmethod
+    def _valor_rs(texto: Optional[str]) -> Optional[float]:
+        """Extrai o 1º valor 'R$ ...' do texto, tolerando 'R$ 25 , 50' e 'R$ 1.299'."""
+        if not texto:
+            return None
+        m = re.search(
+            r"R\$\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*[,.]\s*(\d{2})(?!\d))?", texto
+        )
+        if not m:
+            return None
+        try:
+            v = float(f"{m.group(1).replace('.', '')}.{m.group(2) or '00'}")
+        except ValueError:
+            return None
+        return v if v > 0 else None
+
+    @staticmethod
+    def _categoria_usa_volume(categoria: Optional[str]) -> bool:
+        return bool(categoria) and categoria in CATEGORIAS_COM_VOLUME
 
     @staticmethod
     def _extrair_moeda_e_valor_de_bloco(bloco: Optional[BeautifulSoup]) -> Optional[float]:
@@ -992,10 +1027,9 @@ class MercadoLivreScraper:
             if not txt or len(txt) > 140:
                 continue
             txt_low = txt.lower()
-            if "pix" in txt_low and preco_pix is None:
-                m_val = re.search(r"R\$\s*([\d.,]+)", txt)
-                if m_val:
-                    preco_pix = MercadoLivreScraper._parse_preco(m_val.group(1))
+            ruido = ("frete", "acima de", "a partir de", "compras", "cupom", "cashback", "reembolso")
+            if "pix" in txt_low and preco_pix is None and not any(k in txt_low for k in ruido):
+                preco_pix = MercadoLivreScraper._valor_rs(txt)
             if (
                 any(
                     k in txt_low
@@ -1008,29 +1042,42 @@ class MercadoLivreScraper:
                     )
                 )
                 and preco_credito_avista is None
+                and not any(k in txt_low for k in ruido)
             ):
-                m_val = re.search(r"R\$\s*([\d.,]+)", txt)
-                if m_val:
-                    preco_credito_avista = MercadoLivreScraper._parse_preco(m_val.group(1))
+                preco_credito_avista = MercadoLivreScraper._valor_rs(txt)
 
-        texto_total = container.get_text(" ", strip=True).lower()
+        # Plausibilidade: Pix/cartão à vista nunca passam muito do preço exibido.
+        if preco_exibido is not None:
+            if preco_pix is not None and not (0.3 * preco_exibido <= preco_pix <= preco_exibido * 1.001):
+                preco_pix = None
+            if preco_credito_avista is not None and not (
+                0.3 * preco_exibido <= preco_credito_avista <= (preco_original or preco_exibido) * 1.001
+            ):
+                preco_credito_avista = None
+
+        bloco_preco = None
+        if curr_el is not None:
+            bloco_preco = (
+                curr_el.find_parent(
+                    class_=re.compile(
+                        r"poly-price__current|ui-pdp-price__second-line|ui-pdp-price__main-container"
+                    )
+                )
+                or curr_el.parent
+            )
+        texto_bloco = bloco_preco.get_text(" ", strip=True).lower() if bloco_preco else ""
         preco_exibido_eh_pix: Optional[bool] = None
         preco_exibido_eh_cartao: Optional[bool] = None
 
         if preco_exibido is not None:
-            if preco_pix is not None and abs(preco_exibido - preco_pix) < 0.01:
-                preco_exibido_eh_pix = True
-            elif "no pix" in texto_total or "com pix" in texto_total or "pix:" in texto_total:
-                preco_exibido_eh_pix = True
-            else:
-                preco_exibido_eh_pix = False
-
-            if preco_credito_avista is not None and abs(preco_exibido - preco_credito_avista) < 0.01:
-                preco_exibido_eh_cartao = True
-            elif "no cartão" in texto_total or "no cartao" in texto_total or "crédito" in texto_total:
-                preco_exibido_eh_cartao = True
-            else:
-                preco_exibido_eh_cartao = False
+            preco_exibido_eh_pix = bool(
+                (preco_pix is not None and abs(preco_exibido - preco_pix) < 0.01)
+                or "pix" in texto_bloco
+            )
+            preco_exibido_eh_cartao = bool(
+                (preco_credito_avista is not None and abs(preco_exibido - preco_credito_avista) < 0.01)
+                or any(k in texto_bloco for k in ("no cartão", "no cartao", "crédito", "credito"))
+            )
 
         parcelas_el = container.select_one(
             "span.poly-price__installments, "
@@ -1045,23 +1092,33 @@ class MercadoLivreScraper:
         parcelas_sem_juros: Optional[bool] = None
 
         if parcelas_el:
-            p_txt = parcelas_el.get_text(" ", strip=True)
+            p_txt = re.sub(r"\s+", " ", parcelas_el.get_text(" ", strip=True))
+            p_txt = re.sub(r"\s*,\s*(\d)", r",\1", p_txt)  # 'R$ 25 , 50' -> 'R$ 25,50'
             if re.search(r"\d+\s*x", p_txt, re.IGNORECASE):
                 parcelas_texto_bruto = p_txt
                 m_qtd = re.search(r"(\d+)\s*x", p_txt, re.IGNORECASE)
                 if m_qtd:
                     parcelas_qtd = int(m_qtd.group(1))
-                m_pvalor = re.search(r"R\$\s*([\d.,]+)", p_txt)
-                if m_pvalor:
-                    parcela_valor = MercadoLivreScraper._parse_preco(m_pvalor.group(1))
+                parcela_valor = MercadoLivreScraper._valor_rs(p_txt)
                 parcelas_sem_juros = bool(re.search(r"sem juros", p_txt, re.IGNORECASE))
 
+        # Referência = preço no cartão à vista. Nunca o preço Pix.
         preco_referencia: Optional[float] = None
         if preco_credito_avista is not None:
             preco_referencia = preco_credito_avista
         elif preco_exibido is not None:
-            if preco_exibido_eh_pix and preco_original is not None:
-                preco_referencia = preco_original
+            if preco_exibido_eh_pix:
+                total_cartao = (
+                    round(parcelas_qtd * parcela_valor, 2)
+                    if (parcelas_sem_juros and parcelas_qtd and parcela_valor)
+                    else None
+                )
+                if total_cartao and total_cartao > preco_exibido:
+                    preco_referencia = total_cartao
+                elif preco_original is not None and preco_original > preco_exibido:
+                    preco_referencia = preco_original
+                else:
+                    preco_referencia = preco_exibido
             else:
                 preco_referencia = preco_exibido
 
@@ -1178,7 +1235,7 @@ class MercadoLivreScraper:
     def _separar_marca_e_loja(texto_bruto: Optional[str]) -> Tuple[Optional[str], Optional[str]]:
         if not texto_bruto:
             return None, None
-        t = texto_bruto.strip()
+        t = re.sub(r"^(vendido\s+)?por\s+", "", texto_bruto.strip(), flags=re.IGNORECASE)
         if MercadoLivreScraper._texto_e_proibido_vendedor(t):
             return None, None
 
@@ -1217,6 +1274,10 @@ class MercadoLivreScraper:
                 limpo,
             )
         )
+        matches = [
+            m for m in matches
+            if not (m.group(2) == "g" and m.group(1).replace(",", ".") in ("2.4", "5", "5.8"))
+        ]
         if not matches:
             return None, None, False, None
 
@@ -1317,7 +1378,17 @@ class MercadoLivreScraper:
         if not txt_limpo:
             return None, None, cep_5
 
+        # remove repetições: "ou rápido sábado ou rápido sábado" -> "ou rápido sábado"
+        txt_limpo = re.sub(r"\s+", " ", txt_limpo)
+        txt_limpo = re.sub(
+            r"(\b(?:\S+\s+){1,5}\S+)\s+\1\b", r"\1", txt_limpo, flags=re.IGNORECASE
+        )
         low = txt_limpo.lower()
+        if re.search(r"(acima de|a partir de)\s*r\$", low):
+            return None, txt_limpo, cep_5
+        if re.match(r"^gr[áa]tis\b", low) or re.search(r"\bchegar[áa]\s+gr[áa]tis\b", low):
+            if "primeira compra" not in low:
+                return True, txt_limpo, cep_5
         if "grátis na primeira compra" in low or "gratis na primeira compra" in low:
             return False, txt_limpo, cep_5
 
@@ -1348,9 +1419,9 @@ class MercadoLivreScraper:
         vendas_num: Optional[int] = None
         if num_match:
             valor = float(num_match.group(1).replace(".", "").replace(",", "."))
-            if re.search(r"\b(?:mil|k)\b", trecho, re.IGNORECASE):
+            if re.search(r"\d\s*(?:mil|k)\b", trecho, re.IGNORECASE):
                 valor *= 1000
-            elif re.search(r"\bmi\b", trecho, re.IGNORECASE):
+            elif re.search(r"\d\s*mi\b", trecho, re.IGNORECASE):
                 valor *= 1_000_000
             vendas_num = int(valor)
 
@@ -1472,7 +1543,10 @@ class MercadoLivreScraper:
             marca_sep, loja_sep = self._separar_marca_e_loja(seller_txt)
             marca_final = marca_txt or marca_sep
 
-            vol_val, vol_un, vol_amb, vol_aviso = self._extrair_volume_e_unidade(titulo)
+            if self._categoria_usa_volume(categoria):
+                vol_val, vol_un, vol_amb, vol_aviso = self._extrair_volume_e_unidade(titulo)
+            else:
+                vol_val, vol_un, vol_amb, vol_aviso = None, None, False, None
             preco_por_un, preco_por_un_base = self._calcular_precos_unitarios(
                 preco_referencia, vol_val, vol_un
             )
@@ -1541,18 +1615,35 @@ class MercadoLivreScraper:
 
     @staticmethod
     def _nota_do_elemento(el: Any) -> Optional[float]:
+        """Nota 1-5 de um comentário: aria-label/title, texto oculto ('Avaliação 5 de 5')
+        ou contagem de estrelas preenchidas."""
         if el is None:
             return None
-        for cand in [el] + el.select("[aria-label]"):
-            aria = cand.get("aria-label", "") if hasattr(cand, "get") else ""
-            m = re.search(r"(\d(?:[.,]\d)?)\s*(?:de|/)\s*5", aria, re.IGNORECASE)
-            if m:
-                return float(m.group(1).replace(",", "."))
-            m = re.search(r"(\d)\s*estrelas?", aria, re.IGNORECASE)
-            if m:
-                return float(m.group(1))
-        cheias = len(el.select("svg[class*='full'], [class*='star--full'], [class*='star--filled']"))
-        return float(cheias) if cheias > 0 else None
+        padroes = (
+            r"(\d(?:[.,]\d)?)\s*(?:de|/)\s*5",
+            r"(\d)\s*estrelas?",
+        )
+        candidatos: List[str] = []
+        for cand in [el] + el.select("[aria-label], [title]"):
+            for attr in ("aria-label", "title"):
+                v = cand.get(attr) if hasattr(cand, "get") else None
+                if v:
+                    candidatos.append(v)
+        candidatos.append(el.get_text(" ", strip=True))
+        for txt in candidatos:
+            for pad in padroes:
+                m = re.search(pad, txt, re.IGNORECASE)
+                if m:
+                    nota = float(m.group(1).replace(",", "."))
+                    if 0 < nota <= 5:
+                        return nota
+        cheias = len(
+            el.select(
+                "svg[class*='full'], [class*='star--full'], [class*='star--filled'], "
+                "use[href*='star_full'], use[xlink\\:href*='star_full']"
+            )
+        )
+        return float(cheias) if 0 < cheias <= 5 else None
 
     @staticmethod
     def _avaliacoes_json_ld(soup: BeautifulSoup) -> List[AvaliacaoItem]:
@@ -1607,7 +1698,7 @@ class MercadoLivreScraper:
                 "[data-testid='comment-content'], "
                 "[class*='comment__content']"
             )
-            texto = txt_el.get_text(" ", strip=True) if txt_el else ""
+            texto = re.sub(r"\s+", " ", txt_el.get_text(" ", strip=True)) if txt_el else ""
             if len(texto) < 3 or texto in vistos:
                 continue
 
@@ -1616,12 +1707,21 @@ class MercadoLivreScraper:
                 "[aria-label*='estrela'], [aria-label*='Avalia']"
             )
             nota = MercadoLivreScraper._nota_do_elemento(nota_el)
+            if nota is None:
+                m_n = re.search(r"Avalia[çc][ãa]o\s+(\d)\s+de\s+5", c.get_text(" ", strip=True), re.IGNORECASE)
+                if m_n:
+                    nota = float(m_n.group(1))
 
             data_el = c.select_one("[class*='comment__date'], time, span[class*='date']")
-            data_str = data_el.get_text(" ", strip=True) if data_el else None
+            data_raw = re.sub(r"\s+", " ", data_el.get_text(" ", strip=True)) if data_el else ""
+            pais: Optional[str] = None
+            data_str: Optional[str] = data_raw or None
+            m_d = re.match(r"^(.+?)\s+(H[áa]\s.*)$", data_raw)
+            if m_d:
+                pais, data_str = m_d.group(1).strip(), m_d.group(2).strip()
 
             vistos.add(texto)
-            itens.append(AvaliacaoItem(texto=texto, nota=nota, data=data_str or None))
+            itens.append(AvaliacaoItem(texto=texto, nota=nota, data=data_str, pais=pais))
 
         if not itens:
             for it in MercadoLivreScraper._avaliacoes_json_ld(soup):
@@ -1725,8 +1825,18 @@ class MercadoLivreScraper:
             "span.ui-pdp-seller__header-title, "
             "div.ui-seller-info__title, "
             "button[data-testid='seller-info-button'], "
-            "p.ui-pdp-seller__header__title"
+            "p.ui-pdp-seller__header__title, "
+            "div.ui-pdp-seller__header__title, "
+            "h2[class*='seller'], [class*='seller-info'] h2, [class*='seller_info'] h2, "
+            "a[href*='/pagina/'], a[href*='/loja/']"
         )
+        if vendedor_el is None:
+            m_v = re.search(
+                r"Vendido por\s+(.{2,60}?)(?=\s+(?:MercadoL[íi]der|Loja oficial|\d|\+|Ver mais)|$)",
+                soup.get_text(" ", strip=True),
+            )
+            if m_v:
+                vendedor_el = BeautifulSoup(f"<span>{m_v.group(1)}</span>", "html.parser").span
         if vendedor_el:
             v_txt = re.sub(r"^Vendido por\s*", "", vendedor_el.get_text(" ", strip=True), flags=re.IGNORECASE).strip()
             marca_sep, loja_sep = self._separar_marca_e_loja(v_txt)
@@ -1775,7 +1885,9 @@ class MercadoLivreScraper:
                 if not anuncio.marca and chave_low == "marca" and not self._texto_e_proibido_vendedor(valor_spec):
                     anuncio.marca = valor_spec
 
-                if (anuncio.volume_valor is None or anuncio.volume_unidade is None) and any(
+                if self._categoria_usa_volume(anuncio.categoria_selecionada) and (
+                    anuncio.volume_valor is None or anuncio.volume_unidade is None
+                ) and any(
                     k in chave_low
                     for k in ("volume", "conteúdo", "conteudo", "peso líquido", "capacidade", "unidades por kit")
                 ):

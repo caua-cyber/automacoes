@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "create-prd": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "55e1d723ec9d3e80b738312ed11ef16bfa5f79e56f73b1c71e1a605a92fed800",
+      "skillPath": "pm-execution/skills/create-prd/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "domain-analysis": {
+      "commit": "4d424cb0eb119e758f2749cb91f0d6c968cc76af",
+      "computedHash": "d306e690d8f904d12c0b01cf7e89146180181908a4abe31f5ff0811fb3099231",
+      "skillPath": "packages/skills-catalog/skills/(architecture)/domain-analysis/SKILL.md",
+      "source": "tech-leads-club/agent-skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "mentoring-juniors": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "02a0fcfc78a6467ad124a950a1fd411acbb9f5e5a8ca5360a9eba2ff7be0657f",
+      "skillPath": "skills/mentoring-juniors/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "product-strategy": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "d8d352882a4c12f98b0457ac1117bc4277b8356168778b251aa9e3698ca288c4",
+      "skillPath": "pm-product-strategy/skills/product-strategy/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "teach": {
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
+      "skillPath": "skills/productivity/teach/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "user-stories": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "6459465d5eaa1d61b5af3b20e97545a480c0c2bd05023e7bb1b88049886b92ad",
+      "skillPath": "pm-execution/skills/user-stories/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

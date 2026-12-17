@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GrowData — Plano de Negócios v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--green:#19C37D;--mint:#E6F8EF;--ink:#2B2F36;--muted:#5B6472;--paper:#F4F6F8;--amber:#F5A524;--line:#E3E7EC}
+@page{size:A4;margin:18mm 16mm 20mm 16mm;
+  @bottom-left{content:"GrowData · Plano de Negócios v3";font:500 8pt 'Inter';color:#8A93A1}
+  @bottom-right{content:counter(page);font:600 8pt 'JetBrains Mono';color:#0B1F3A}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:'Inter',sans-serif;font-size:9.6pt;line-height:1.5;color:var(--ink)}
+.page{break-before:page}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--navy);margin:0}
+h1{font-size:25pt;line-height:1.1;letter-spacing:-.5px;margin:2px 0 10px}
+h2{font-size:14pt;margin:18px 0 8px}
+h3{font-size:11pt;margin:12px 0 6px}
+p{margin:0 0 8px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:8pt;font-weight:600;color:var(--green);letter-spacing:1.5px;text-transform:uppercase}
+.lead{font-size:11pt;line-height:1.55;color:var(--navy);margin-bottom:12px}
+.mono,.n{font-family:'JetBrains Mono',monospace}
+.muted{color:var(--muted)}
+b,strong{font-weight:600;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:8.6pt;break-inside:auto}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:6px 8px;font-size:8pt}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr{break-inside:avoid}
+tbody tr:nth-child(even) td{background:#FAFBFC}
+td.n{text-align:right;white-space:nowrap}
+td.b{font-weight:600;color:var(--navy)}
+table.fin{font-size:7.6pt}
+table.fin th{padding:5px 5px;font-size:7.2pt}
+table.fin td{padding:4px 5px}
+table.fin tr.hit td{background:var(--mint)!important}
+table.fin tr.tot td{font-weight:700;color:var(--navy);border-top:2px solid var(--navy);background:var(--paper)!important}
+.card{background:var(--mint);border-left:4px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;break-inside:avoid}
+.alert{background:#FEF4E2;border-left:4px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;break-inside:avoid}
+.quote{font-family:'Space Grotesk',sans-serif;font-size:13pt;color:var(--navy);border-left:4px solid var(--green);padding:6px 0 6px 14px;margin:12px 0;line-height:1.35}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.kpi{background:var(--paper);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.kpi .v{font-family:'JetBrains Mono',monospace;font-size:15pt;font-weight:600;color:var(--navy);line-height:1.2}
+.kpi .v.g{color:#0E9F62}
+.kpi .l{font-size:7.8pt;color:var(--muted);line-height:1.35;margin-top:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.box h3{margin-top:0}
+ul,ol{margin:4px 0 10px;padding-left:18px}
+li{margin-bottom:3px}
+ul.check{list-style:none;padding-left:0}
+ul.check li{padding-left:20px;position:relative}
+ul.check li:before{content:"";position:absolute;left:0;top:3px;width:11px;height:11px;border:1.5px solid var(--green);border-radius:3px}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:7.2pt;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--mint);color:#0E7A4C}
+.tag.a{background:#FEF4E2;color:#9A6200}
+.tag.n{background:#E5EAF2;color:var(--navy)}
+svg.chart{width:100%;height:auto;margin:6px 0}
+svg.chart .ax{font:400 8px 'JetBrains Mono';fill:#7A8494}
+svg.chart .val{font:600 8px 'JetBrains Mono';fill:#0B1F3A}
+svg.chart .lbl{font:600 9px 'Inter'}
+svg.chart .fnum{font:600 13px 'JetBrains Mono';fill:#0B1F3A}
+svg.chart .flab{font:500 10px 'Inter';fill:#2B2F36}
+/* capa */
+.cover{page:cover;height:297mm;width:210mm;background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:26mm 22mm}
+.cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:12mm 12mm}
+.cover .bars{position:absolute;right:20mm;bottom:52mm;display:flex;align-items:flex-end;gap:7mm}
+.cover .bars div{width:16mm;border-radius:3mm;background:rgba(255,255,255,.14)}
+.cover .bars div:last-child{background:var(--green)}
+.brand{display:flex;align-items:center;gap:10px;position:relative}
+.logo-mark{width:34px;height:34px;color:#fff}
+.brand .name{font-family:'Space Grotesk';font-size:20pt;color:#fff}
+.brand .name b{color:#fff;font-weight:700}
+.cover .t{position:relative;margin-top:62mm}
+.cover .t .kicker{color:var(--green)}
+.cover h1{color:#fff;font-size:40pt;line-height:1.02;margin:8px 0 14px;letter-spacing:-1px}
+.cover .sub{font-family:'Space Grotesk';font-size:15pt;color:#C9D3E1;max-width:120mm;line-height:1.35}
+.cover .meta{position:absolute;left:22mm;bottom:22mm;font-family:'JetBrains Mono';font-size:8.5pt;color:#9FB0C7;line-height:1.8}
+.cover .meta b{color:#fff}
+/* sumário */
+.toc{columns:2;column-gap:18px;margin-top:8px}
+.toc div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.toc .tn{font-family:'JetBrains Mono';font-weight:600;color:var(--green);width:22px}
+/* roadmap */
+.road{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.stage{display:flex;gap:10px;align-items:stretch;break-inside:avoid}
+.stage .sn{width:30px;height:30px;border-radius:50%;border:1.5px solid #B9C2CF;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:600;color:var(--navy);flex:none;margin-top:8px;background:#fff}
+.stage .sb{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.stage.now .sn{border-color:var(--green);background:var(--green);color:#fff}
+.stage.now .sb{border:2px solid var(--green);background:var(--mint)}
+.stage .st{display:flex;justify-content:space-between;align-items:baseline}
+.sname{font-family:'Space Grotesk';font-weight:600;color:var(--navy);font-size:10.5pt}
+.sper{font-family:'JetBrains Mono';font-size:7.4pt;color:var(--muted)}
+.stage.now .sper{color:#0E7A4C;font-weight:600}
+.sobj{font-size:8.6pt}
+.sgate{font-size:8pt;color:var(--muted)}
+/* canvas */
+.canvas{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto auto;gap:6px;font-size:8pt}
+.canvas .c{border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff}
+.canvas .c h4{margin:0 0 4px;font-family:'Space Grotesk';font-size:8.8pt;color:var(--navy)}
+.canvas .c ul{padding-left:13px;margin:0}
+.canvas .vp{background:var(--mint);border-color:#BDEBD4}
+.c-par{grid-column:1;grid-row:1/3}.c-act{grid-column:2;grid-row:1}.c-res{grid-column:2;grid-row:2}
+.c-vp{grid-column:3;grid-row:1/3}.c-rel{grid-column:4;grid-row:1}.c-ch{grid-column:4;grid-row:2}
+.c-seg{grid-column:5;grid-row:1/3}.c-cost{grid-column:1/3;grid-row:3}.c-rev{grid-column:3/6;grid-row:3}
+/* escada da oferta */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin:10px 0}
+.step{border-radius:8px;padding:10px;color:#fff;background:var(--navy);break-inside:avoid}
+.step .p{font-family:'JetBrains Mono';font-weight:600;font-size:12pt;color:var(--green)}
+.step h4{margin:2px 0 4px;font-family:'Space Grotesk';font-size:10pt;color:#fff}
+.step div.d{font-size:7.8pt;color:#C9D3E1;line-height:1.4}
+.s1{min-height:120px;background:#3A4C66}.s2{min-height:150px;background:#22385A}.s3{min-height:180px}.s4{min-height:120px;background:#5B6B80}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
+.sw{border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:7.6pt}
+.sw .chip{height:44px}
+.sw div.t{padding:5px 7px}
+.script{counter-reset:s}
+.script .row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.script .row .h{font-family:'JetBrains Mono';font-size:7.8pt;font-weight:600;color:var(--green)}
+.say{font-style:italic;color:var(--navy)}
+.msg{background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:8.8pt;break-inside:avoid}
+.msg .who{font-family:'JetBrains Mono';font-size:7.2pt;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:3px}
+.end{background:var(--navy);color:#fff;border-radius:12px;padding:18px 20px;margin-top:16px}
+.end h2{color:#fff;margin-top:0}
+.end p{color:#C9D3E1}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="cover">
+  <div class="grid"></div>
+  <div class="brand">{{LOGO}}<span class="name"><b>Grow</b>Data</span></div>
+  <div class="t">
+    <div class="kicker">Plano de Negócios · versão 3</div>
+    <h1>Decisões<br>que crescem.</h1>
+    <div class="sub">Dados e automação que trazem de volta as clientes que sumiram, começando pelos salões do bairro e chegando à América Latina.</div>
+  </div>
+  <div class="bars"><div style="height:30mm"></div><div style="height:48mm"></div><div style="height:70mm"></div></div>
+  <div class="meta">Fundador: <b>Cauã</b><br>Versão: <b>3.0 · dezembro de 2026</b><br>Todos os números são premissas a validar.</div>
+</section>
+
+<!-- SUMÁRIO -->
+<section class="page">
+  <div class="kicker">Sumário</div>
+  <h1>O que está neste plano</h1>
+  <p class="lead">Um plano para começar pequeno, faturar logo e crescer sem teto: cada decisão de hoje prepara o estágio seguinte.</p>
+  <div class="toc">
+    <div><span class="tn">01</span><span>O plano em uma página</span></div>
+    <div><span class="tn">02</span><span>Os três objetivos do fundador</span></div>
+    <div><span class="tn">03</span><span>Por que o plano mudou</span></div>
+    <div><span class="tn">04</span><span>O cliente e a dor</span></div>
+    <div><span class="tn">05</span><span>A oferta Clientes de Volta</span></div>
+    <div><span class="tn">06</span><span>Como a entrega funciona</span></div>
+    <div><span class="tn">07</span><span>Diferenciação e concorrência</span></div>
+    <div><span class="tn">08</span><span>Modelo de negócios (Canvas)</span></div>
+    <div><span class="tn">09</span><span>Vendas: funil e roteiro da visita</span></div>
+    <div><span class="tn">10</span><span>Objeções e mensagens prontas</span></div>
+    <div><span class="tn">11</span><span>Preço e conta por cliente</span></div>
+    <div><span class="tn">12</span><span>Projeção financeira de 2027</span></div>
+    <div><span class="tn">13</span><span>Custos, reserva e regra de saída</span></div>
+    <div><span class="tn">14</span><span>Sprint das férias</span></div>
+    <div><span class="tn">15</span><span>Rotina semanal e métricas</span></div>
+    <div><span class="tn">16</span><span>Os 10 estágios: do 9 ao 0</span></div>
+    <div><span class="tn">17</span><span>Decisões que preparam a expansão</span></div>
+    <div><span class="tn">18</span><span>Oportunidades por segmento</span></div>
+    <div><span class="tn">19</span><span>Riscos e pré-mortem</span></div>
+    <div><span class="tn">20</span><span>Jurídico, LGPD e tributação</span></div>
+    <div><span class="tn">21</span><span>Marca e tom de voz</span></div>
+    <div><span class="tn">22</span><span>Premissas e próximos 7 dias</span></div>
+  </div>
+  <div class="alert"><b>Como ler este plano.</b> Os números são premissas, não promessas. Cada estágio tem um portão: uma prova concreta que precisa acontecer antes de avançar. Se o portão falhar, o plano diz o que mudar. Só os estágios 9 a 7 têm números detalhados; do 6 em diante é visão, revisada a cada portão.</div>
+</section>
+
+<!-- 01 O PLANO EM UMA PÁGINA -->
+<section class="page">
+  <div class="kicker">01 · Resumo executivo</div>
+  <h1>O plano em uma página</h1>
+  <p class="lead">A GrowData vende a salões, clínicas de estética e barbearias do bairro a oferta <b>Clientes de Volta</b>: descobre quais clientes sumiram, quanto dinheiro isso representa e traz parte delas de volta, todo mês, com o resultado medido em reais.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">R$ 297</div><div class="l">mensalidade por cliente, mais R$ 500 de implantação</div></div>
+    <div class="kpi"><div class="v">16</div><div class="l">clientes para sobrar R$ 3.500 por mês ao fundador</div></div>
+    <div class="kpi"><div class="v g">set/2027</div><div class="l">mês em que a receita recorrente passa de R$ 4.500</div></div>
+    <div class="kpi"><div class="v">dez/2027</div><div class="l">saída planejada do emprego, após 3 meses acima da meta</div></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Tese</h3><p>O dinheiro mais fácil de um negócio de agendamento está na cliente que já veio e sumiu. Quase ninguém mede isso. A GrowData mede, age e prova o resultado.</p></div>
+    <div class="box"><h3>Por que agora</h3><p>Pequenos negócios já pagam por presença digital, mas não sabem se ela dá retorno. Automação e IA ficaram baratas o bastante para entregar isso por R$ 297 por mês com margem.</p></div>
+    <div class="box"><h3>Como começa</h3><p>Visitas presenciais no bairro com um diagnóstico de 10 minutos. Sem contatos prévios e sem verba de anúncio. O sprint das férias vai de 17/12/2026 a 13/01/2027.</p></div>
+    <div class="box"><h3>Como cresce</h3><p>O mesmo motor de recompra serve para dentistas, pet shops, academias e varejo. Ele vira software no Estágio 5 e base de dados no Estágio 3.</p></div>
+  </div>
+  <h2>Os portões até a saída do emprego</h2>
+  <table>
+    <thead><tr><th>Quando</th><th>Clientes</th><th>Receita recorrente</th><th>Prova necessária</th></tr></thead>
+    <tbody>
+      <tr><td>13/01/2027</td><td class="n">1</td><td class="n">R$ 297</td><td>1 implantação paga e 5 diagnósticos feitos</td></tr>
+      <tr><td>Fevereiro de 2027</td><td class="n">3</td><td class="n">R$ 891</td><td>1 caso com clientes recuperadas em número</td></tr>
+      <tr><td>Abril de 2027</td><td class="n">6</td><td class="n">R$ 1.782</td><td>Primeira indicação de um dono para outro</td></tr>
+      <tr><td>Junho de 2027</td><td class="n">10</td><td class="n">R$ 2.970</td><td>Entrega em até 1,5 hora por cliente; reserva de R$ 10.500</td></tr>
+      <tr><td>Setembro a novembro de 2027</td><td class="n">16 a 18</td><td class="n">R$ 4.752 a 5.346</td><td>3 meses seguidos acima de R$ 4.500</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 02 OBJETIVOS -->
+<section class="page">
+  <div class="kicker">02 · Ponto de partida</div>
+  <h1>Os três objetivos do fundador</h1>
+  <p class="lead">Este plano foi desenhado para atender três objetivos ao mesmo tempo. Quando eles entram em conflito, a regra é: faturar agora, mas só com o que prepara a expansão.</p>
+  <table>
+    <thead><tr><th style="width:28%">Objetivo</th><th>Como o plano atende</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Usar o que eu sei:</b> ciência e análise de dados, Informática para Internet e suporte</td><td>Dados no diagnóstico, na segmentação das clientes e no relatório mensal. Internet no perfil do Google, no WhatsApp Business e nos sites. Suporte técnico incluído na mensalidade.</td></tr>
+      <tr><td><b>2. Começar pequeno, mas certo,</b> com expansão clara</td><td>Um nicho, uma oferta, um bairro. Todo cliente usa o mesmo formato de dados, as mesmas mensagens e o mesmo relatório: é isso que vira software no Estágio 5. Ver a seção 17.</td></tr>
+      <tr><td><b>3. Faturar e trabalhar para mim</b> o mais rápido possível</td><td>Implantação paga desde a terceira venda e mensalidade desde o primeiro cliente. A saída do emprego tem regra clara: R$ 4.500 recorrentes por 3 meses e 3 meses de reserva.</td></tr>
+    </tbody>
+  </table>
+  <h2>Os números do fundador</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">R$ 3.500</div><div class="l">renda mensal necessária para sair do emprego</div></div>
+    <div class="kpi"><div class="v">R$ 3.400</div><div class="l">reserva atual: cobre cerca de 1 mês de custo de vida</div></div>
+    <div class="kpi"><div class="v">5 h/dia</div><div class="l">disponíveis nas férias, até 13/01/2027</div></div>
+    <div class="kpi"><div class="v">2 h/dia</div><div class="l">disponíveis depois das férias</div></div>
+  </div>
+  <div class="alert"><b>A restrição que define a estratégia:</b> o fundador não tem contatos no mercado. Por isso o canal é a visita presencial no bairro, onde a confiança vem de aparecer pessoalmente, e não a mensagem a frio para desconhecidos na internet.</div>
+  <div class="card"><b>A regra de ouro de tempo:</b> as férias são a única janela com 5 horas por dia. Elas servem para vender, não para construir. Logo novo, POP novo, scraper e plano novo estão proibidos até 13/01.</div>
+</section>
+
+<!-- 03 POR QUE MUDOU -->
+<section class="page">
+  <div class="kicker">03 · Evolução</div>
+  <h1>Por que o plano mudou</h1>
+  <p class="lead">Os planos v1 e v2 eram bons no papel, mas apostavam num público em que o fundador não tem contatos e num prazo de faturamento longo demais.</p>
+  <table>
+    <thead><tr><th>Ponto</th><th>v1 · nov/2026</th><th>v2 · 16/12/2026</th><th>v3 · este plano</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cliente</b></td><td>Vendedores de marketplace</td><td>Vendedores de marketplace</td><td>Salões, clínicas de estética e barbearias do bairro</td></tr>
+      <tr><td><b>Promessa</b></td><td>Crescimento orientado a dados</td><td>Encontrar e proteger o lucro na reforma tributária</td><td>Trazer de volta clientes que sumiram, em reais</td></tr>
+      <tr><td><b>Porta de entrada</b></td><td>Raio-X gratuito</td><td>Auditoria de Lucro</td><td>Diagnóstico de 10 minutos na visita</td></tr>
+      <tr><td><b>Primeira receita</b></td><td>Mês 3</td><td>R$ 1.500 em 90 dias</td><td>Janeiro de 2027, com mensalidade</td></tr>
+      <tr><td><b>Canal</b></td><td>Mensagem a frio</td><td>Mensagem a frio e contadores</td><td>Visita presencial e indicação</td></tr>
+      <tr><td><b>Dados</b></td><td>Raspagem do Mercado Livre</td><td>Relatórios do vendedor</td><td>Base de clientes do próprio negócio, com autorização</td></tr>
+      <tr><td><b>Habilidades usadas</b></td><td>Dados</td><td>Dados e finanças</td><td>Dados, internet e suporte</td></tr>
+    </tbody>
+  </table>
+  <h2>Três lições que ficam</h2>
+  <div class="cols3">
+    <div class="box"><h3>Atividade não vende</h3><p>"Analisamos dados" não faz ninguém tirar dinheiro do bolso. "Você tem R$ 9.600 parados em clientes sumidas" faz.</p></div>
+    <div class="box"><h3>Contato vale mais que tese</h3><p>A melhor tese num público onde você não conhece ninguém perde para uma tese boa onde você pode bater na porta.</p></div>
+    <div class="box"><h3>Planejar não é vender</h3><p>Em um mês foram dois planos, um POP de 29 páginas e um kit de marca, e nenhuma venda. Este é o último plano antes da primeira venda.</p></div>
+  </div>
+  <div class="card"><b>O que se mantém dos planos anteriores:</b> cobrança ligada a resultado, portões de validação, a base de dados como ativo de longo prazo e o kit de marca. A tese de marketplace não morreu: ela volta no Estágio 3, quando houver caixa, casos e equipe.</div>
+</section>
+
+<!-- 04 CLIENTE -->
+<section class="page">
+  <div class="kicker">04 · Mercado</div>
+  <h1>O cliente e a dor</h1>
+  <p class="lead">O cliente é o dono de um negócio de beleza do bairro que vive de cliente que volta, mas não sabe quem deixou de voltar.</p>
+  <div class="cols">
+    <div class="box">
+      <h3>Persona (exemplo hipotético)</h3>
+      <p><b>Juliana, 34 anos,</b> dona de um salão com 3 cadeiras. Atende de terça a sábado, cuida do Instagram nas horas vagas e anota os horários num sistema de agenda gratuito ou num caderno.</p>
+      <ul>
+        <li>Cerca de 250 clientes já passaram pelo salão</li>
+        <li>Ticket médio de R$ 80</li>
+        <li>Decide sozinha e paga por Pix</li>
+        <li>Medo: "agenda vazia na terça e na quarta"</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>A conta que ela nunca fez (exemplo)</h3>
+      <table>
+        <tbody>
+          <tr><td>Clientes cadastradas</td><td class="n">250</td></tr>
+          <tr><td>Sem voltar há mais de 60 dias (40%)</td><td class="n">100</td></tr>
+          <tr><td>Ticket médio</td><td class="n">R$ 80</td></tr>
+          <tr><td><b>Dinheiro parado por visita perdida</b></td><td class="n b">R$ 8.000</td></tr>
+          <tr><td>Se 10% voltarem por mês</td><td class="n">10 clientes</td></tr>
+          <tr><td><b>Faturamento recuperado por mês</b></td><td class="n b">R$ 800</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">R$ 800 recuperados contra R$ 297 de mensalidade: 2,7 vezes o valor pago.</p>
+    </div>
+  </div>
+  <h2>Cliente ideal: critérios de qualificação</h2>
+  <div class="cols">
+    <div class="card"><b>Atender</b><ul>
+      <li>Pelo menos 150 clientes já atendidas</li>
+      <li>Ticket médio a partir de R$ 60</li>
+      <li>Algum registro de atendimentos: sistema de agenda, caderno, planilha ou conversas no WhatsApp</li>
+      <li>Dono que decide sozinho, com 1 a 6 profissionais</li>
+      <li>Até 5 km do fundador, para visitar a pé ou de ônibus</li>
+    </ul></div>
+    <div class="alert"><b>Não atender agora</b><ul>
+      <li>Franquias: a decisão é da sede</li>
+      <li>Negócios recém-abertos: ainda não têm base de clientes</li>
+      <li>Quem não aceita mandar mensagem às clientes</li>
+      <li>Quem quer só um site ou só posts para o Instagram</li>
+      <li>Quem pede desconto antes de ver o diagnóstico</li>
+    </ul></div>
+  </div>
+  <h3>Segmentos do Estágio 9, por ordem de prioridade</h3>
+  <p><span class="tag">1</span> Salões de beleza e cabeleireiros &nbsp; <span class="tag">2</span> Clínicas de estética e depilação &nbsp; <span class="tag">3</span> Barbearias &nbsp; <span class="tag">4</span> Manicure e design de sobrancelhas</p>
+</section>
+
+<!-- 05 OFERTA -->
+<section class="page">
+  <div class="kicker">05 · Produto</div>
+  <h1>A oferta Clientes de Volta</h1>
+  <div class="quote">"Você tem R$ 8.000 parados em clientes que não voltam há 60 dias. A gente traz parte delas de volta e te mostra o número todo mês."</div>
+  <p>A oferta é uma escada. Cada degrau prova valor e leva naturalmente ao seguinte.</p>
+  <div class="ladder">
+    <div class="step s1"><div class="p">Grátis</div><h4>Diagnóstico</h4><div class="d">10 minutos na visita: perfil no Google comparado ao concorrente mais próximo e estimativa de clientes sumidas.</div></div>
+    <div class="step s2"><div class="p">R$ 500</div><h4>Implantação</h4><div class="d">Organizar a base de clientes, segmentar quem sumiu, configurar o WhatsApp Business, arrumar o perfil no Google.</div></div>
+    <div class="step s3"><div class="p">R$ 297/mês</div><h4>Clientes de Volta</h4><div class="d">Lista mensal de quem chamar, mensagens prontas, lembrete de retorno, aniversários, pedido de avaliação e relatório em reais.</div></div>
+    <div class="step s4"><div class="p">R$ 300 a 600</div><h4>Complementos</h4><div class="d">Site de 1 página e suporte técnico (computador, impressora, rede, e-mail), incluso para quem paga a mensalidade.</div></div>
+  </div>
+  <h2>O que a mensalidade entrega todo mês</h2>
+  <table>
+    <thead><tr><th>Entrega</th><th>Detalhe</th><th>Habilidade usada</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lista "para chamar"</b></td><td>Clientes em risco (45 a 60 dias sem voltar) e sumidas (mais de 60 dias), ordenadas por valor</td><td><span class="tag">dados</span></td></tr>
+      <tr><td><b>Mensagens prontas</b></td><td>Textos personalizados por segmento: sumida, aniversário, cliente VIP, pós-atendimento</td><td><span class="tag">dados</span> <span class="tag n">internet</span></td></tr>
+      <tr><td><b>Avaliações no Google</b></td><td>Pedido de avaliação depois do atendimento e respostas às avaliações</td><td><span class="tag n">internet</span></td></tr>
+      <tr><td><b>Relatório de 1 página</b></td><td>Clientes que voltaram, faturamento recuperado, avaliações novas e 3 recomendações</td><td><span class="tag">dados</span></td></tr>
+      <tr><td><b>Suporte técnico</b></td><td>Computador, impressora, rede, e-mail e o próprio WhatsApp Business</td><td><span class="tag a">suporte</span></td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>Garantia Clientes de Volta:</b> se no segundo mês as clientes recuperadas não faturarem pelo menos o valor da mensalidade, o terceiro mês é por conta da GrowData. Sem fidelidade: o cliente cancela quando quiser, com 30 dias de aviso.</div>
+  <div class="alert"><b>As 2 primeiras implantações são gratuitas,</b> em troca de um caso com números e um depoimento por escrito. Da terceira em diante, todas são pagas, sem exceção.</div>
+</section>
+
+<!-- 06 ENTREGA -->
+<section class="page">
+  <div class="kicker">06 · Operação</div>
+  <h1>Como a entrega funciona</h1>
+  <p class="lead">A entrega é igual para todo cliente. É isso que permite automatizar no Estágio 7 e virar software no Estágio 5.</p>
+  <div class="cols">
+    <div class="box">
+      <h3>Implantação · semana 1 · cerca de 4 horas</h3>
+      <ul class="check">
+        <li>Coletar a base: exportar do sistema de agenda, fotografar o caderno ou listar as conversas do WhatsApp</li>
+        <li>Limpar e padronizar em planilha: nome, telefone, última visita, serviço, valor</li>
+        <li>Segmentar: ativas, em risco (45 a 60 dias), sumidas (mais de 60) e VIPs</li>
+        <li>Configurar o WhatsApp Business: etiquetas, catálogo e respostas rápidas</li>
+        <li>Arrumar o perfil no Google: fotos, horários, serviços e respostas</li>
+        <li>Medir a linha de base: clientes por mês e faturamento dos últimos 3 meses</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Ciclo mensal · cerca de 2,5 horas, meta de 1,5</h3>
+      <ul class="check">
+        <li><b>Semana 1:</b> atualizar a base com os atendimentos do mês</li>
+        <li><b>Semana 2:</b> entregar a lista "para chamar" e as mensagens do mês</li>
+        <li><b>Semana 3:</b> checar respostas, avaliações e agendamentos gerados</li>
+        <li><b>Semana 4:</b> relatório de 1 página, conversa de 15 minutos e cobrança</li>
+      </ul>
+      <p class="muted">No início, as mensagens saem do WhatsApp do próprio salão, enviadas pelo dono com os textos prontos. É mais seguro para o número e para a LGPD. A automação pela API oficial entra no Estágio 7.</p>
+    </div>
+  </div>
+  <h2>Ferramentas</h2>
+  <table>
+    <thead><tr><th>Ferramenta</th><th>Uso</th><th>Custo (premissa)</th><th>Estágio</th></tr></thead>
+    <tbody>
+      <tr><td>Google Sheets e Python (pandas)</td><td>Base padrão de clientes, limpeza e segmentação</td><td>R$ 0</td><td>9 em diante</td></tr>
+      <tr><td>WhatsApp Business (aplicativo)</td><td>Etiquetas, catálogo, respostas rápidas, envio individual</td><td>R$ 0</td><td>9 a 7</td></tr>
+      <tr><td>Perfil da Empresa no Google</td><td>Fotos, horários, avaliações</td><td>R$ 0</td><td>9 em diante</td></tr>
+      <tr><td>Looker Studio</td><td>Relatório mensal a partir da planilha</td><td>R$ 0</td><td>8 em diante</td></tr>
+      <tr><td>n8n numa VPS</td><td>Automação de lista, relatório e lembretes</td><td>cerca de R$ 60 por mês</td><td>7 em diante</td></tr>
+      <tr><td>API oficial do WhatsApp</td><td>Envio automático com modelos aprovados</td><td>por mensagem, a cotar</td><td>7 em diante</td></tr>
+      <tr><td>API de IA</td><td>Personalizar mensagens e resumir avaliações</td><td>cerca de R$ 30 a 100 por mês</td><td>8 em diante</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>Regra de registro desde o dia 1:</b> anotar quantas horas cada cliente consome por mês e em quê. Essa planilha mostra exatamente o que automatizar primeiro.</div>
+</section>
+
+<!-- 07 DIFERENCIAÇÃO -->
+<section class="page">
+  <div class="kicker">07 · Posicionamento</div>
+  <h1>Diferenciação e concorrência</h1>
+  <p class="lead">A GrowData não vende presença digital: vende clientes que voltam, medidos em reais. Site e suporte são complementos, nunca a vitrine.</p>
+  <div class="quote">Para donos de salões e clínicas de estética que perdem clientes sem perceber, a GrowData é o serviço que descobre quem sumiu e traz de volta. Diferente de agências e sistemas de agenda, ela mostra todo mês quanto dinheiro voltou.</div>
+  <table>
+    <thead><tr><th>Alternativa</th><th>O que entrega</th><th>Onde falha</th><th>Como a GrowData vence</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sobrinho, freelancer ou agência local</b></td><td>Site, posts, Instagram</td><td>Entrega e some; ninguém mede resultado</td><td>Relatório mensal com clientes e faturamento recuperados</td></tr>
+      <tr><td><b>Sistemas de agenda para salões</b></td><td>Agenda online e lembretes</td><td>O dono precisa configurar e acompanhar sozinho</td><td>Serviço feito para o dono, usando os dados do sistema que ele já tem</td></tr>
+      <tr><td><b>Dono fazendo sozinho</b></td><td>Mensagens quando lembra</td><td>Sem constância e sem saber quem sumiu</td><td>Lista pronta todo mês, ordenada por valor</td></tr>
+      <tr><td><b>Não fazer nada</b></td><td>Custo zero</td><td>Perde clientes sem perceber</td><td>O diagnóstico mostra quanto dinheiro está parado</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Antes das visitas, verificar o que os sistemas de agenda mais usados no bairro já oferecem de lembrete e de marketing, para falar com precisão.</p>
+  <h2>Os quatro fossos que crescem com o tempo</h2>
+  <div class="cols">
+    <div class="box"><h3>1. Prova em reais</h3><p>Cada cliente gera um caso com números. Em 6 meses, a GrowData tem algo que nenhuma agência do bairro tem: resultado medido.</p></div>
+    <div class="box"><h3>2. Relação no bairro</h3><p>Donos de salão conversam entre si e com fornecedores. Uma indicação vale mais que cem mensagens.</p></div>
+    <div class="box"><h3>3. Biblioteca de mensagens</h3><p>Cada mensagem testada vira um modelo com taxa de resposta conhecida. Isso vira o coração do software.</p></div>
+    <div class="box"><h3>4. Base de dados de retenção</h3><p>Dados anônimos e agregados de retorno e recompra por segmento e região. É o ativo do Estágio 3, impossível de copiar.</p></div>
+  </div>
+</section>
+
+<!-- 08 CANVAS -->
+<section class="page">
+  <div class="kicker">08 · Modelo</div>
+  <h1>Modelo de negócios (Canvas)</h1>
+  <p class="lead">O modelo se resume a uma troca: o dono abre a base de clientes, e a GrowData devolve clientes de volta e prova quanto elas pagaram.</p>
+  <div class="canvas">
+    <div class="c c-par"><h4>Parcerias</h4><ul><li>Contador (impostos e enquadramento)</li><li>Distribuidoras de cosméticos (canal, Estágio 6)</li><li>Sistemas de agenda (dados e canal)</li><li>Meta (API oficial do WhatsApp)</li></ul></div>
+    <div class="c c-act"><h4>Atividades-chave</h4><ul><li>Visitas e diagnósticos</li><li>Organizar e segmentar bases</li><li>Escrever e testar mensagens</li><li>Relatório mensal</li><li>Automatizar a entrega</li></ul></div>
+    <div class="c c-res"><h4>Recursos-chave</h4><ul><li>Fundador: dados, web e suporte</li><li>Base padrão de clientes</li><li>Biblioteca de mensagens</li><li>Casos com números</li></ul></div>
+    <div class="c vp c-vp"><h4>Proposta de valor</h4><p><b>Clientes de Volta:</b> descobrimos quem sumiu, trazemos parte delas de volta e mostramos todo mês quanto dinheiro voltou.</p><ul><li>Resultado em reais</li><li>Feito para o dono, sem ele aprender sistema</li><li>Garantia no segundo mês</li><li>Suporte técnico incluso</li></ul></div>
+    <div class="c c-rel"><h4>Relacionamento</h4><ul><li>Presencial no início</li><li>WhatsApp no dia a dia</li><li>Conversa mensal de 15 min</li><li>Relatório de 1 página</li></ul></div>
+    <div class="c c-ch"><h4>Canais</h4><ul><li>Visita com diagnóstico</li><li>Indicação entre donos</li><li>WhatsApp para agendar</li><li>Fornecedores e contadores (Estágio 6)</li></ul></div>
+    <div class="c c-seg"><h4>Segmentos</h4><ul><li><b>Agora:</b> salões, estética, barbearias até 5 km</li><li><b>Estágio 4:</b> odontologia, pet shops, academias, fisioterapia</li><li><b>Estágio 4:</b> varejo com estoque</li><li><b>Estágio 3:</b> e-commerce e marketplace</li></ul></div>
+    <div class="c c-cost"><h4>Custos</h4><ul><li>Tempo do fundador (o principal)</li><li>Ferramentas: cerca de R$ 30 por cliente por mês</li><li>Fixos: cerca de R$ 300 por mês (contador e ferramentas)</li><li>Imposto: 6% (confirmar com contador)</li></ul></div>
+    <div class="c c-rev"><h4>Receitas</h4><ul><li>Implantação: R$ 500 por cliente</li><li>Mensalidade: R$ 297 por cliente</li><li>Complementos: site de R$ 300 a 600</li><li>Futuro: assinatura do software (Estágio 5), dados agregados (Estágio 3), serviços financeiros com parceiros (Estágio 2)</li></ul></div>
+  </div>
+</section>
+
+<!-- 09 VENDAS -->
+<section class="page">
+  <div class="kicker">09 · Vendas</div>
+  <h1>Vendas: funil e roteiro da visita</h1>
+  <p class="lead">Sem contatos, a venda é um jogo de volume e de método: 40 visitas no sprint levam a cerca de 2 clientes. As taxas de conversão são premissas a medir.</p>
+  {{GRAFICO_FUNIL}}
+  <h2>Roteiro da visita (cerca de 10 minutos)</h2>
+  <div class="script">
+    <div class="row"><div class="h">1 · ABERTURA<br>30 s</div><div><span class="say">"Oi, tudo bem? Sou o Cauã, moro aqui no bairro e trabalho ajudando salões a trazer de volta clientes que sumiram. Olhei o perfil de vocês no Google e vi duas coisas que podem estar custando clientes. Posso te mostrar em 2 minutos?"</span></div></div>
+    <div class="row"><div class="h">2 · DIAGNÓSTICO<br>2 min</div><div>Mostrar no celular: nota, número de avaliações, fotos e horário, lado a lado com o concorrente mais próximo. Só fatos, sem críticas.</div></div>
+    <div class="row"><div class="h">3 · PERGUNTAS<br>3 min</div><div>Perguntar sobre o passado, nunca sobre o futuro:<br><span class="say">"Quantas clientes vocês atendem por mês?" · "Onde ficam anotados os atendimentos?" · "Da última vez que uma cliente fixa sumiu, o que você fez?"</span></div></div>
+    <div class="row"><div class="h">4 · A CONTA<br>1 min</div><div>Fazer a conta na frente do dono: clientes sumidas × ticket médio. Deixar o número falar.</div></div>
+    <div class="row"><div class="h">5 · PROPOSTA<br>2 min</div><div><span class="say">"Eu organizo tudo por R$ 500 e acompanho por R$ 297 por mês. Todo mês você recebe a lista de quem chamar e o relatório de quanto voltou. Se no segundo mês não voltar pelo menos o valor da mensalidade, o terceiro é por minha conta."</span></div></div>
+    <div class="row"><div class="h">6 · PRÓXIMO PASSO<br>1 min</div><div>Marcar a implantação com data, ou deixar o PDF da oferta e combinar o retorno: <span class="say">"Posso passar na quinta, às 18h, para você me dizer?"</span></div></div>
+  </div>
+  <div class="card"><b>Sinal de dor confirmada:</b> se a resposta para "da última vez que uma cliente sumiu, o que você fez?" for "nada" ou "nem percebi", a venda é provável. Se for "mando mensagem para todas", o diferencial naquele salão é menor: anote e siga.</div>
+</section>
+
+<!-- 10 OBJEÇÕES -->
+<section class="page">
+  <div class="kicker">10 · Vendas</div>
+  <h1>Objeções e mensagens prontas</h1>
+  <table>
+    <thead><tr><th style="width:30%">Objeção</th><th>Resposta</th></tr></thead>
+    <tbody>
+      <tr><td><b>"Já tenho sistema de agenda."</b></td><td>"Ótimo, isso facilita: eu uso os dados dele. O sistema lembra o horário; eu descubro quem sumiu, trago de volta e te mostro quanto entrou."</td></tr>
+      <tr><td><b>"Está caro."</b></td><td>"R$ 297 são 4 clientes de R$ 80 voltando no mês. O diagnóstico mostrou cerca de 100 sumidas. E se não voltar pelo menos isso, o terceiro mês é por minha conta."</td></tr>
+      <tr><td><b>"Minha sobrinha cuida disso."</b></td><td>"Ela cuida do Instagram, que traz gente nova. Eu cuido de quem já foi sua cliente. Uma coisa não substitui a outra."</td></tr>
+      <tr><td><b>"Não quero incomodar minhas clientes."</b></td><td>"As mensagens são poucas, com o seu nome e o seu jeito de falar, e toda mensagem tem a opção de não receber mais."</td></tr>
+      <tr><td><b>"Vou pensar."</b></td><td>"Claro. Posso deixar a conta que fizemos e voltar na quinta, às 18h?" Retornar no dia combinado, sem falta.</td></tr>
+      <tr><td><b>"Agora não, é fim de ano."</b></td><td>"Faz sentido. É justamente em janeiro que a agenda esvazia. Posso marcar a implantação para a primeira semana de janeiro?"</td></tr>
+    </tbody>
+  </table>
+  <h2>Mensagens prontas</h2>
+  <div class="cols">
+    <div>
+      <div class="msg"><span class="who">Para marcar a visita (GrowData → dono)</span>Oi, [nome]! Sou o Cauã, moro aqui no [bairro]. Trabalho ajudando salões a trazer de volta clientes que sumiram. Fiz uma análise rápida do perfil de vocês no Google e achei 2 pontos que podem estar custando clientes. Posso passar aí 10 minutos na terça ou na quinta, no horário mais tranquilo?</div>
+      <div class="msg"><span class="who">Retorno após 3 dias sem resposta</span>Oi, [nome]! Passando para saber se posso te mostrar aqueles 2 pontos do Google. Leva 10 minutos e não tem custo. Qual dia fica melhor?</div>
+    </div>
+    <div>
+      <div class="msg"><span class="who">Cliente sumida (modelo enviado pelo salão)</span>Oi, Ana! Aqui é a Juliana, do Salão [nome]. Faz um tempinho que você não aparece e a gente sentiu sua falta. Essa semana tenho horário na quinta e no sábado. Quer que eu reserve um para você? (Se preferir não receber mensagens, é só me avisar.)</div>
+      <div class="msg"><span class="who">Pedido de avaliação (dia seguinte ao atendimento)</span>Oi, Ana! Obrigada pela visita ontem. Se você gostou, uma avaliação no Google ajuda muito o salão: [link]. Leva 1 minuto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PREÇO -->
+<section class="page">
+  <div class="kicker">11 · Economia</div>
+  <h1>Preço e conta por cliente</h1>
+  <p class="lead">Cada cliente deixa cerca de R$ 249 de margem por mês. Com 16 clientes, sobram R$ 3.500 para o fundador depois dos custos fixos.</p>
+  <div class="cols">
+    <div>
+      <h3>Conta por cliente, por mês</h3>
+      <table>
+        <tbody>
+          <tr><td>Mensalidade</td><td class="n">R$ 297</td></tr>
+          <tr><td>(−) Imposto, 6% (Simples com Fator R ou MEI, se couber)</td><td class="n">R$ 18</td></tr>
+          <tr><td>(−) Ferramentas por cliente</td><td class="n">R$ 30</td></tr>
+          <tr><td><b>(=) Margem por cliente</b></td><td class="n b">R$ 249 (84%)</td></tr>
+        </tbody>
+      </table>
+      <div class="card"><b>Clientes necessários</b><br>(R$ 3.500 + R$ 300 de fixos) ÷ R$ 249 = 15,3 → <b>16 clientes</b>. Com imposto de 15,5%, são 17.</div>
+    </div>
+    <div>
+      <h3>Sensibilidade ao preço</h3>
+      <table>
+        <thead><tr><th>Mensalidade</th><th>Margem</th><th>Clientes para R$ 3.500</th></tr></thead>
+        <tbody>
+          <tr><td class="n">R$ 247</td><td class="n">R$ 202</td><td class="n">19</td></tr>
+          <tr><td class="n b">R$ 297</td><td class="n b">R$ 249</td><td class="n b">16</td></tr>
+          <tr><td class="n">R$ 347</td><td class="n">R$ 296</td><td class="n">13</td></tr>
+          <tr><td class="n">R$ 397</td><td class="n">R$ 343</td><td class="n">12</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Cada R$ 50 a mais na mensalidade economiza 2 a 3 clientes, ou seja, mais de 1 mês de prospecção.</p>
+    </div>
+  </div>
+  <h2>Política de preço</h2>
+  <ul>
+    <li><b>Preço cheio desde a terceira venda.</b> Desconto só em troca de algo: depoimento, indicação ou pagamento anual.</li>
+    <li><b>Reajuste para novos clientes a cada 5 casos com números:</b> R$ 297 → R$ 347 → R$ 397. Quem já é cliente mantém o preço por 12 meses.</li>
+    <li><b>Indicação:</b> o cliente que indicar um novo cliente ganha 1 mês grátis quando o indicado pagar a segunda mensalidade.</li>
+    <li><b>Pagamento:</b> Pix ou boleto até o dia 10. Dois atrasos seguidos suspendem o serviço.</li>
+    <li><b>Sem fidelidade,</b> com 30 dias de aviso para cancelar. Quem fica, fica pelo resultado.</li>
+  </ul>
+</section>
+
+<!-- 12 PROJEÇÃO -->
+<section class="page">
+  <div class="kicker">12 · Finanças</div>
+  <h1>Projeção financeira de 2027</h1>
+  <p class="lead">No cenário realista, a GrowData fatura {{REC_ANO}} em 2027, gera {{RES_ANO}} de resultado e termina o ano com {{MRR_DEZ}} de receita recorrente por mês.</p>
+  {{GRAFICO_MRR}}
+  {{TABELA_FIN}}
+  <p class="muted">Premissas: 2 clientes novos por mês, 1 por mês a partir de outubro; nenhum cancelamento; imposto de 6%; R$ 30 de ferramentas por cliente; fixos de R$ 100 em janeiro e R$ 300 a partir de fevereiro. Enquanto o fundador estiver empregado, todo o resultado vai para a reserva.</p>
+</section>
+
+<!-- 13 CUSTOS E SAÍDA -->
+<section class="page">
+  <div class="kicker">13 · Finanças</div>
+  <h1>Custos, reserva e regra de saída</h1>
+  <h2>Investimento inicial</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Quando</th><th>Valor (premissa)</th></tr></thead>
+    <tbody>
+      <tr><td>Impressão do PDF da oferta (50 cópias) e cartões</td><td>Dezembro</td><td class="n">R$ 80</td></tr>
+      <tr><td>Transporte para visitas fora do raio a pé</td><td>Dez e jan</td><td class="n">R$ 100</td></tr>
+      <tr><td>Domínio growdata e e-mail</td><td>Janeiro</td><td class="n">R$ 40</td></tr>
+      <tr><td>Formalização: MEI (sem custo de abertura) ou ME com contador</td><td>1º pagamento recorrente</td><td class="n">R$ 0 a 300</td></tr>
+      <tr><td><b>Total</b></td><td></td><td class="n b">R$ 220 a 520</td></tr>
+    </tbody>
+  </table>
+  <p>A reserva de R$ 3.400 não é tocada. O investimento sai do salário e da primeira implantação.</p>
+  <h2>A regra de saída do emprego</h2>
+  <div class="cols">
+    <div class="card"><b>Sair somente quando as três condições forem verdadeiras:</b><ol>
+      <li>Receita recorrente acima de R$ 4.500 por 3 meses seguidos</li>
+      <li>Reserva de pelo menos R$ 10.500 (3 meses de custo de vida)</li>
+      <li>Menos de 5% de cancelamento por mês no trimestre</li>
+    </ol>No cenário realista, as três se cumprem em novembro de 2027, e a saída acontece em dezembro.</div>
+    <div class="alert"><b>Por que tão rígido?</b> Com R$ 3.400 guardados e R$ 3.500 de custo de vida, sair cedo dá 1 mês de fôlego. Um mês ruim vira dívida, e dívida obriga a aceitar qualquer cliente, o que destrói o foco e a expansão.</div>
+  </div>
+  <h2>Cenários em dezembro de 2027</h2>
+  <table>
+    <thead><tr><th>Cenário</th><th>Clientes</th><th>Receita recorrente</th><th>O que significa</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pessimista</b></td><td class="n">6</td><td class="n">R$ 1.782</td><td>A oferta não convenceu o bastante: rever nicho ou preço; seguir empregado</td></tr>
+      <tr><td><b>Realista</b></td><td class="n">19</td><td class="n">R$ 5.643</td><td>Saída do emprego em dezembro; início do Estágio 6</td></tr>
+      <tr><td><b>Otimista</b></td><td class="n">28</td><td class="n">R$ 9.716 (a R$ 347)</td><td>Indicações funcionando e preço subindo: primeiro ajudante antes do previsto</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Com 5% de cancelamento por mês, é preciso fechar cerca de 1 cliente a mais por mês para manter o mesmo ritmo; a saída atrasa de 2 a 3 meses (estimativa).</p>
+</section>
+
+<!-- 14 SPRINT -->
+<section class="page">
+  <div class="kicker">14 · Execução</div>
+  <h1>Sprint das férias</h1>
+  <p class="lead">De 17/12/2026 a 13/01/2027, com 5 horas por dia. Natal e Ano-Novo tomam quase 2 das 4 semanas, por isso o plano usa esse período para preparar as visitas de janeiro.</p>
+  <table>
+    <thead><tr><th>Semana</th><th>Foco</th><th>Meta</th></tr></thead>
+    <tbody>
+      <tr><td><b>17 a 22/12</b></td><td>Ler o contrato de trabalho. PDF de 1 página da oferta. Planilha do diagnóstico. Listar 100 negócios no Google Maps (raio de 5 km, nota abaixo de 4,5 ou poucas fotos). Começar a 1ª implantação gratuita.</td><td>Lista pronta e 1 caso começado</td></tr>
+      <tr><td><b>23 a 29/12</b></td><td>Concluir o caso gratuito. Mensagens pelo WhatsApp para marcar visitas em janeiro. Começar a 2ª implantação gratuita.</td><td>30 mensagens e 5 visitas marcadas</td></tr>
+      <tr><td><b>30/12 a 05/01</b></td><td>Visitas com diagnóstico a partir de 02/01. Registrar o primeiro caso com números.</td><td>15 visitas e 5 diagnósticos</td></tr>
+      <tr><td><b>06 a 13/01</b></td><td>Visitas e fechamento. Conversar com o contador sobre MEI ou ME.</td><td>25 visitas, 1 implantação paga e 1 mensalidade</td></tr>
+    </tbody>
+  </table>
+  <h2>Checklist do sprint</h2>
+  <div class="cols">
+    <ul class="check">
+      <li>Ler o contrato: exclusividade e não concorrência</li>
+      <li>PDF de 1 página com oferta, preço e garantia</li>
+      <li>Planilha do diagnóstico: sumidas × ticket médio</li>
+      <li>Planilha padrão da base de clientes</li>
+      <li>Lista de 100 negócios com nota, fotos e telefone</li>
+      <li>4 modelos de mensagem testados no caso gratuito</li>
+    </ul>
+    <ul class="check">
+      <li>2 implantações gratuitas com depoimento escrito</li>
+      <li>40 visitas registradas na planilha de vendas</li>
+      <li>Modelo de relatório de 1 página</li>
+      <li>Contrato simples de prestação de serviço</li>
+      <li>Conversa com contador sobre enquadramento</li>
+      <li>Revisão do portão em 13/01</li>
+    </ul>
+  </div>
+  <div class="alert"><b>Portão de 13/01:</b> 1 implantação paga e 1 mensalidade. Se não acontecer, mas pelo menos 5 donos disserem "quero, mas não agora", ajustar preço ou mensagem. Se ninguém se interessar, trocar de nicho dentro de beleza e saúde (por exemplo, clínicas de estética no lugar de salões).</div>
+</section>
+
+<!-- 15 ROTINA E MÉTRICAS -->
+<section class="page">
+  <div class="kicker">15 · Execução</div>
+  <h1>Rotina semanal e métricas</h1>
+  <p class="lead">Depois das férias, são 2 horas por dia. A rotina protege o que mais importa: visitas marcadas nos horários vazios dos salões.</p>
+  <table>
+    <thead><tr><th>Dia</th><th>2 horas para</th></tr></thead>
+    <tbody>
+      <tr><td><b>Segunda</b></td><td>Entrega: atualizar bases e listas "para chamar"</td></tr>
+      <tr><td><b>Terça</b></td><td>Visitas marcadas, das 18h às 20h (dias mais vazios dos salões)</td></tr>
+      <tr><td><b>Quarta</b></td><td>Entrega: relatórios e conversas mensais com clientes</td></tr>
+      <tr><td><b>Quinta</b></td><td>Visitas marcadas, das 18h às 20h</td></tr>
+      <tr><td><b>Sexta</b></td><td>Retornos por WhatsApp, propostas e cobranças</td></tr>
+      <tr><td><b>Sábado</b></td><td>Automação: 1 tarefa manual vira automática por semana</td></tr>
+      <tr><td><b>Domingo</b></td><td>30 minutos de revisão: números da semana e plano da próxima</td></tr>
+    </tbody>
+  </table>
+  <h2>Métrica norte</h2>
+  <div class="card"><b>Faturamento recuperado para os clientes, em reais por mês.</b> Se esse número cresce, os clientes ficam, indicam e aceitam reajuste. Tudo o mais deriva dele.</div>
+  <h2>Painel de domingo</h2>
+  <table>
+    <thead><tr><th>Métrica</th><th>Meta semanal ou mensal</th><th>Por que importa</th></tr></thead>
+    <tbody>
+      <tr><td>Visitas feitas</td><td class="n">5 por semana</td><td>A única métrica 100% sob controle do fundador</td></tr>
+      <tr><td>Diagnósticos mostrados</td><td class="n">2 por semana</td><td>Mede se a abertura funciona</td></tr>
+      <tr><td>Clientes novos</td><td class="n">2 por mês</td><td>Ritmo para a saída em dezembro</td></tr>
+      <tr><td>Receita recorrente</td><td class="n">conforme portões</td><td>A métrica da liberdade</td></tr>
+      <tr><td>Cancelamentos</td><td class="n">abaixo de 5% ao mês</td><td>Sem retenção, não há império</td></tr>
+      <tr><td>Horas por cliente</td><td class="n">de 2,5 para 1,5</td><td>Define o teto de clientes do fundador</td></tr>
+      <tr><td>Indicações recebidas</td><td class="n">1 por mês a partir de abril</td><td>O canal mais barato que existe</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 16 ROADMAP -->
+<section class="page">
+  <div class="kicker">16 · Expansão</div>
+  <h1>Os 10 estágios: do 9 ao 0</h1>
+  <p class="lead">Cada estágio só começa com o portão do anterior cumprido. Os estágios 9 a 7 tiram o fundador do emprego; 6 a 4 transformam o serviço em software; 3 a 0 constroem o império com os dados.</p>
+  {{ROADMAP}}
+</section>
+
+<!-- 17 DECISÕES -->
+<section class="page">
+  <div class="kicker">17 · Expansão</div>
+  <h1>Decisões que preparam a expansão</h1>
+  <p class="lead">Começar certo significa tomar, desde o primeiro cliente, decisões pequenas que viram o produto e o ativo do futuro.</p>
+  <table>
+    <thead><tr><th style="width:36%">Decisão de hoje</th><th>O que ela vira no futuro</th><th>Estágio</th></tr></thead>
+    <tbody>
+      <tr><td><b>Todo cliente na mesma planilha padrão</b> (mesmas colunas, mesmos nomes)</td><td>O banco de dados do software</td><td class="n">5</td></tr>
+      <tr><td><b>Toda mensagem testada vira modelo numerado</b>, com taxa de resposta</td><td>A biblioteca de mensagens do produto</td><td class="n">5</td></tr>
+      <tr><td><b>Relatório sempre no mesmo modelo</b></td><td>Relatório gerado automaticamente</td><td class="n">7</td></tr>
+      <tr><td><b>Horas por cliente registradas desde o dia 1</b></td><td>A ordem do que automatizar</td><td class="n">7</td></tr>
+      <tr><td><b>Contrato com cláusula de uso de dados anônimos e agregados</b></td><td>O índice de retenção do e-commerce e dos serviços</td><td class="n">3</td></tr>
+      <tr><td><b>Cobrança recorrente desde o primeiro cliente</b></td><td>Histórico de receita para crédito e investidores</td><td class="n">4 e 2</td></tr>
+      <tr><td><b>Casos com números e autorização de uso</b></td><td>O material de vendas dos canais</td><td class="n">6</td></tr>
+      <tr><td><b>Recusar o que não se repete</b> (site avulso, projeto de IA sob medida)</td><td>Foco que mantém a entrega automatizável</td><td class="n">todos</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><b>O teste de toda decisão:</b> antes de aceitar um cliente, um projeto ou uma ferramenta, perguntar: "isso alimenta a base de dados e pode ser repetido e automatizado?" Se não, recusar ou cobrar mais.</div>
+  <h2>Quando contratar</h2>
+  <ul>
+    <li><b>Primeiro ajudante (Estágio 6):</b> freelancer de suporte pago por cliente, só quando a receita recorrente pagar 3 meses dele.</li>
+    <li><b>Primeiro dev (Estágio 5):</b> só depois que a entrega estiver padronizada e documentada; antes disso, o fundador automatiza.</li>
+    <li><b>Nunca antes do portão:</b> contratar para "ganhar tempo" sem receita recorrente é a forma mais rápida de quebrar.</li>
+  </ul>
+</section>
+
+<!-- 17b DETALHE -->
+<section class="page">
+  <div class="kicker">17 · Expansão</div>
+  <h1>Detalhe dos estágios</h1>
+  <p class="lead">Período, objetivo, portão e pessoas de cada estágio. Do Estágio 6 em diante, os números são visão e serão revistos a cada portão.</p>
+  {{TABELA_ESTAGIOS}}
+</section>
+
+<!-- 18 OPORTUNIDADES -->
+<section class="page">
+  <div class="kicker">18 · Mercado</div>
+  <h1>Oportunidades por segmento</h1>
+  <p class="lead">As oportunidades não competem entre si: elas se encaixam em sequência. O perigo é querer fazer todas agora.</p>
+  <table>
+    <thead><tr><th>Oportunidade</th><th>Faturar rápido</th><th>Habilidades</th><th>Expansão</th><th>Risco baixo</th><th>Total</th><th>Papel</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Negócios de agendamento</b><br><span class="muted">beleza, estética, odonto, fisioterapia, pet, academias</span></td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n b">18</td><td>O produto (9 a 4)</td></tr>
+      <tr><td><b>2. Contadores</b><br><span class="muted">canal para todos os segmentos</span></td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n b">16</td><td>O canal (8 a 6)</td></tr>
+      <tr><td><b>3. Varejo com estoque</b><br><span class="muted">roupas, materiais de construção, farmácias</span></td><td class="n">3</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n b">15</td><td>O 2º produto (6 a 4)</td></tr>
+      <tr><td><b>4. IA para escritórios</b><br><span class="muted">advocacia, imobiliárias, clínicas médicas</span></td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n b">14</td><td>Ponte de caixa, só se faltar dinheiro</td></tr>
+      <tr><td><b>5. Restaurantes e delivery</b><br><span class="muted">depender menos do iFood</span></td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n b">13</td><td>Nicho do Estágio 4</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Notas de 1 a 5, atribuídas por análise; não são dados de mercado.</p>
+  <div class="cols">
+    <div class="box"><h3>Por que agendamento primeiro</h3><p>Todo negócio que vive de cliente que volta tem a mesma dor. O mesmo produto, com pequenos ajustes, serve para dezenas de segmentos: é isso que permite crescer sem teto.</p></div>
+    <div class="box"><h3>Por que contadores depois</h3><p>Um contador atende de 50 a 300 empresas, mas não indica quem não tem caso. Com 3 a 5 casos em reais, uma conversa com um contador vale 300 visitas.</p></div>
+    <div class="box"><h3>Varejo como segundo motor</h3><p>Estoque parado, curva ABC e sugestão de compra são ciência de dados pura. Entra quando o primeiro produto estiver automatizado.</p></div>
+    <div class="box"><h3>O que fica de fora</h3><p>IA sob medida para escritórios paga rápido, mas não se repete nem gera base de dados. No máximo 30% do tempo, e só em emergência de caixa.</p></div>
+  </div>
+</section>
+
+<!-- 19 RISCOS -->
+<section class="page">
+  <div class="kicker">19 · Riscos</div>
+  <h1>Riscos e pré-mortem</h1>
+  <p class="lead">Exercício: é dezembro de 2027 e a GrowData não deu certo. Por quê? Cada resposta abaixo virou um sinal de alerta e uma resposta pronta.</p>
+  <table>
+    <thead><tr><th style="width:26%">Risco</th><th style="width:32%">Sinal de alerta</th><th>Resposta</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ninguém paga depois do diagnóstico</b></td><td>20 diagnósticos e nenhuma venda</td><td>Testar a implantação gratuita com 3 meses de fidelidade; trocar para clínicas de estética</td></tr>
+      <tr><td><b>O dono não envia as mensagens</b></td><td>Lista entregue e menos de 30% enviada</td><td>Enviar pelo dono com autorização; antecipar a API oficial</td></tr>
+      <tr><td><b>A base de clientes não existe</b></td><td>Salões só com caderno incompleto</td><td>A implantação passa a montar a base nos primeiros 60 dias; priorizar quem usa sistema de agenda</td></tr>
+      <tr><td><b>Bloqueio do número no WhatsApp</b></td><td>Denúncias ou avisos do aplicativo</td><td>Volume moderado, mensagens individuais, opção de sair; nunca disparo em massa</td></tr>
+      <tr><td><b>Cancelamentos altos</b></td><td>Mais de 5% ao mês</td><td>Relatório em reais toda mês; conversa no 2º mês; garantia</td></tr>
+      <tr><td><b>Falta de tempo depois das férias</b></td><td>Menos de 3 visitas por semana</td><td>Rotina fixa de terça e quinta; automatizar 1 tarefa por semana</td></tr>
+      <tr><td><b>Conflito com o emprego</b></td><td>Cláusula de exclusividade</td><td>Ler o contrato antes da primeira venda; se houver conflito, conversar com o RH ou um advogado</td></tr>
+      <tr><td><b>Dispersão</b></td><td>Projetos de site ou IA tomando mais de 30% do tempo</td><td>Aplicar o teste da expansão (seção 17)</td></tr>
+      <tr><td><b>Sistema de agenda lança recurso igual</b></td><td>Lembretes automáticos de "sumidas" no sistema</td><td>Integrar em vez de competir: o valor está no serviço e no resultado medido</td></tr>
+      <tr><td><b>Planejar em vez de vender</b></td><td>Nova versão do plano antes de 40 visitas</td><td>Proibido. Próxima revisão do plano só no portão de abril de 2027</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 20 JURÍDICO -->
+<section class="page">
+  <div class="kicker">20 · Regras</div>
+  <h1>Jurídico, LGPD e tributação</h1>
+  <p class="lead">Crescer rápido não pode quebrar a lei nem a confiança do cliente. Estes pontos são orientação geral e devem ser confirmados com contador e, se preciso, advogado.</p>
+  <div class="cols">
+    <div class="box"><h3>Formalização e impostos</h3><ul>
+      <li>Formalizar quando entrar o primeiro pagamento recorrente</li>
+      <li>Verificar com contador se as atividades cabem no MEI</li>
+      <li>Se não couberem: ME no Simples Nacional. Com Fator R (pró-labore de pelo menos 28% do faturamento), alíquota inicial perto de 6%; sem ele, perto de 15,5%</li>
+      <li>Emitir nota fiscal para todo cliente desde o primeiro pagamento</li>
+    </ul></div>
+    <div class="box"><h3>LGPD</h3><ul>
+      <li>O salão é o controlador dos dados das clientes; a GrowData é a operadora</li>
+      <li>O salão garante que as clientes aceitam receber mensagens</li>
+      <li>Toda mensagem traz a opção de não receber mais</li>
+      <li>Dados apagados até 30 dias após o fim do contrato</li>
+      <li>Benchmarks só com dados anônimos e agregados</li>
+    </ul></div>
+  </div>
+  <h2>O contrato de serviço (1 página)</h2>
+  <table>
+    <thead><tr><th>Cláusula</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Escopo</b></td><td>Implantação e mensalidade conforme a seção 05; o que não está incluso</td></tr>
+      <tr><td><b>Preço e pagamento</b></td><td>R$ 500 de implantação; R$ 297 por mês até o dia 10; reajuste anual</td></tr>
+      <tr><td><b>Vigência</b></td><td>Mensal, sem fidelidade; cancelamento com 30 dias de aviso</td></tr>
+      <tr><td><b>Garantia</b></td><td>Terceiro mês gratuito se o segundo não recuperar o valor da mensalidade</td></tr>
+      <tr><td><b>Dados</b></td><td>Os dados são do cliente; papéis da LGPD; uso anônimo e agregado autorizado</td></tr>
+      <tr><td><b>Confidencialidade</b></td><td>Nenhum dado de um cliente é mostrado a outro</td></tr>
+      <tr><td><b>Responsabilidades</b></td><td>O cliente responde pelo envio das mensagens pelo próprio WhatsApp e pelo consentimento das clientes</td></tr>
+    </tbody>
+  </table>
+  <div class="alert"><b>Dados de plataformas:</b> usar sempre exportações feitas pelo próprio cliente e APIs oficiais. A coleta por raspagem de páginas, do plano v1, fica suspensa até ser revista com os termos de uso de cada plataforma.</div>
+</section>
+
+<!-- 21 MARCA -->
+<section class="page">
+  <div class="kicker">21 · Marca</div>
+  <h1>Marca e tom de voz</h1>
+  <p class="lead">A identidade comunica uma ideia só: crescimento que se mede. Azul para confiança, verde para resultado e números em fonte monoespaçada como assinatura.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#0B1F3A"></div><div class="t"><b>Azul profundo</b><br><span class="mono">#0B1F3A</span></div></div>
+    <div class="sw"><div class="chip" style="background:#19C37D"></div><div class="t"><b>Verde</b><br><span class="mono">#19C37D</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E6F8EF"></div><div class="t"><b>Verde claro</b><br><span class="mono">#E6F8EF</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2B2F36"></div><div class="t"><b>Grafite</b><br><span class="mono">#2B2F36</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F4F6F8"></div><div class="t"><b>Cinza claro</b><br><span class="mono">#F4F6F8</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F5A524"></div><div class="t"><b>Âmbar</b><br><span class="mono">#F5A524</span></div></div>
+  </div>
+  <div class="cols3">
+    <div class="box"><h3 style="font-family:'Space Grotesk'">Space Grotesk</h3><p>Títulos e logotipo</p></div>
+    <div class="box"><h3 style="font-family:'Inter'">Inter</h3><p>Textos, propostas e relatórios</p></div>
+    <div class="box"><h3 style="font-family:'JetBrains Mono'">JetBrains Mono</h3><p>Números e métricas: a assinatura da marca</p></div>
+  </div>
+  <h2>Slogans</h2>
+  <div class="cols">
+    <div class="quote">Decisões que crescem.<br><span class="muted" style="font-size:9pt;font-family:Inter">Marca GrowData</span></div>
+    <div class="quote">Sua cliente voltou.<br><span class="muted" style="font-size:9pt;font-family:Inter">Oferta Clientes de Volta</span></div>
+  </div>
+  <h2>Tom de voz</h2>
+  <table>
+    <thead><tr><th>Faça</th><th>Não faça</th></tr></thead>
+    <tbody>
+      <tr><td>"12 clientes voltaram este mês e pagaram R$ 960."</td><td>"Alavanque seus resultados com inteligência de dados."</td></tr>
+      <tr><td>Um número em cada mensagem</td><td>Promessa sem número</td></tr>
+      <tr><td>Frases curtas, na língua do dono do salão</td><td>Jargão: "churn", "LTV", "cluster", "funil"</td></tr>
+      <tr><td>"Testamos e 1 em cada 5 respondeu."</td><td>"Garantimos que sua agenda vai lotar."</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Aplicações prioritárias: PDF de 1 página da oferta, relatório mensal de 1 página, cartão de visita, foto de perfil do WhatsApp com o símbolo das três barras.</p>
+</section>
+
+<!-- 22 PREMISSAS E 7 DIAS -->
+<section class="page">
+  <div class="kicker">22 · Próximos passos</div>
+  <h1>Premissas e próximos 7 dias</h1>
+  <h2>Premissas a validar primeiro</h2>
+  <ol>
+    <li>Salões e clínicas do bairro têm clientes sumidas em número suficiente para valer R$ 297 por mês.</li>
+    <li>Donos pagam R$ 500 de implantação depois de ver o diagnóstico.</li>
+    <li>As mensagens trazem pelo menos 5 clientes por mês por salão.</li>
+    <li>A base de clientes existe de alguma forma e pode ser organizada em até 4 horas.</li>
+    <li>A entrega mensal cai para 1,5 hora por cliente com automação.</li>
+    <li>O enquadramento tributário (MEI ou ME) e a alíquota, confirmados com contador.</li>
+  </ol>
+  <h2>Próximos 7 dias</h2>
+  <table>
+    <thead><tr><th>Dia</th><th>Tarefa</th><th>Pronto quando</th></tr></thead>
+    <tbody>
+      <tr><td><b>Qui 17/12</b></td><td>Ler o contrato de trabalho. Montar a planilha do diagnóstico.</td><td>Sem cláusula impeditiva; planilha calcula sumidas × ticket</td></tr>
+      <tr><td><b>Sex 18/12</b></td><td>PDF de 1 página da oferta. Listar os primeiros 50 negócios.</td><td>PDF impresso; 50 linhas com nota, fotos e telefone</td></tr>
+      <tr><td><b>Sáb 19/12</b></td><td>Listar mais 50. Escolher o salão do 1º caso gratuito.</td><td>100 negócios; 1 salão escolhido</td></tr>
+      <tr><td><b>Dom 20/12</b></td><td>Treinar o roteiro da visita em voz alta, 5 vezes.</td><td>Roteiro dito em menos de 10 minutos</td></tr>
+      <tr><td><b>Seg 21/12</b></td><td>Visitar o salão do caso gratuito e começar a implantação.</td><td>Base de clientes recebida</td></tr>
+      <tr><td><b>Ter 22/12</b></td><td>Organizar e segmentar a base do caso. Começar o 2º caso.</td><td>Lista de sumidas pronta</td></tr>
+      <tr><td><b>Qua 23/12</b></td><td>Mandar 15 mensagens para marcar visitas em janeiro.</td><td>15 mensagens enviadas</td></tr>
+    </tbody>
+  </table>
+  <div class="end">
+    <h2>O império começa com uma visita.</h2>
+    <p>Este plano termina aqui de propósito. A próxima versão só vai existir depois de 40 visitas, com números de verdade. Até lá, a única pergunta que importa no domingo é: <b style="color:#19C37D">quantos donos eu visitei esta semana?</b></p>
+  </div>
+</section>
+
+</body>
+</html>
